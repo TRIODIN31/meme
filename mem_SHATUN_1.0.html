@@ -1,0 +1,3464 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ШАТУН — генератор жёлтых мемов</title>
+<style>
+:root {
+  --bg: #14140f;
+  --bg-elevated: #1c1c15;
+  --bg-panel: #1f1f17;
+  --bg-input: #262620;
+  --bg-input-hover: #303025;
+  --border: #3a3529;
+  --border-hover: #5b5342;
+  --text: #f0ede0;
+  --text-secondary: #b8a88a;
+  --text-muted: #7a6f58;
+  --accent: #ff6b35;
+  --accent-hover: #ff8050;
+  --accent-glow: rgba(255, 107, 53, 0.4);
+  --gold: #d4a017;
+  --gold-bright: #ffd700;
+  --success: #6dbf5a;
+  --danger: #d94a4a;
+  --radius-lg: 16px;
+  --radius: 10px;
+  --radius-sm: 8px;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.65);
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% 0%, rgba(255, 107, 53, 0.12), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 90% 90%, rgba(212, 160, 23, 0.08), transparent 55%);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  min-height: 100vh;
+}
+.app { max-width: 1480px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; position: relative; z-index: 1; }
+
+/* Header */
+.app-header { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 10px 4px 18px; text-align: center; position: relative; }
+.app-header::after { content: ''; position: absolute; bottom: 0; left: 10%; right: 10%; height: 2px; background-image: repeating-linear-gradient(90deg, rgba(255, 107, 53, 0.5) 0, rgba(255, 107, 53, 0.5) 8px, transparent 8px, transparent 16px); }
+.brand-logo { font-family: Georgia, 'Times New Roman', serif; font-size: 62px; font-weight: 700; letter-spacing: 6px; line-height: 1; background: linear-gradient(90deg, #ff6b35 0%, #ffa43a 22%, #ffd700 42%, #ffa43a 62%, #ff6b35 82%, #d4a017 100%); background-size: 250% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; animation: shimmer 6s linear infinite; filter: drop-shadow(0 0 14px rgba(255, 107, 53, 0.45)) drop-shadow(0 0 5px rgba(212, 160, 23, 0.35)); }
+.brand-tagline { font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; font-weight: 700; background: linear-gradient(90deg, #ffd700 0%, #fff4b3 25%, #ffe066 45%, #fff4b3 65%, #ffd700 85%, #f1c40f 100%); background-size: 250% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; animation: shimmer 6s linear infinite; filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.4)); }
+@keyframes shimmer { 0% { background-position: 250% center; } 100% { background-position: -250% center; } }
+
+/* Grid */
+.app-main { display: grid; grid-template-columns: 430px 1fr; grid-template-areas: "sidebar stage"; gap: 20px; align-items: start; }
+.sidebar { grid-area: sidebar; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.stage { grid-area: stage; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+@media (max-width: 1000px) { .app-main { grid-template-columns: 1fr; grid-template-areas: "stage" "sidebar"; } }
+
+/* Cards */
+.card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(255, 255, 255, 0.03); }
+.card-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.1px; color: var(--accent); margin: 0; }
+.field { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
+.field-row { display: flex; gap: 10px; }
+.field-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; font-weight: 700; }
+
+/* Inputs */
+select, button, .btn, input[type=text], input[type=color], textarea { font-family: inherit; font-size: 13px; font-weight: 600; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg-input); color: var(--text); padding: 10px 12px; cursor: pointer; transition: all 0.15s ease; outline: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; }
+input[type=text], textarea { cursor: text; font-weight: 500; }
+select { width: 100%; }
+select:hover, button:hover, .btn:hover, input[type=text]:hover, textarea:hover { background: var(--bg-input-hover); border-color: var(--border-hover); }
+button:active, .btn:active { transform: scale(0.97); }
+select:focus, button:focus, .btn:focus, input[type=text]:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.32); }
+button.primary, .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.primary:hover, .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+button.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+button.danger:hover { background: #e55a5a; }
+button:disabled, .btn:disabled { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
+input[type=color] { padding: 2px; width: 42px; height: 34px; flex-shrink: 0; }
+
+/* Canvas */
+.canvas-frame { position: relative; background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 12px; display: flex; align-items: flex-start; justify-content: center; box-shadow: var(--shadow); min-height: 220px; max-height: 72vh; overflow: auto; cursor: default; transition: border-color 0.2s, box-shadow 0.2s; }
+.canvas-frame:hover { border-color: var(--border-hover); }
+canvas { max-width: 100%; max-height: 70vh; width: auto; height: auto; border-radius: var(--radius-sm); box-shadow: var(--shadow-lg); background: var(--bg-panel); display: block; user-select: none; touch-action: none; cursor: grab; }
+canvas.dragging { cursor: grabbing; }
+.canvas-hint { text-align: center; font-size: 12px; color: var(--text-muted); font-weight: 600; letter-spacing: 0.3px; margin-top: -2px; font-style: italic; }
+
+/* Canvas overlay buttons */
+.canvas-overlay { position: absolute; top: 20px; display: flex; gap: 8px; z-index: 20; }
+.canvas-overlay.tl { left: 20px; }
+.canvas-overlay.tr { right: 20px; }
+.overlay-btn { background: rgba(20, 20, 15, 0.85); border: 1px solid var(--border-hover); color: var(--text); width: 40px; height: 40px; border-radius: 50%; font-size: 18px; display: inline-flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: all 0.15s ease; line-height: 1; }
+.overlay-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; transform: scale(1.06); }
+.overlay-btn:active { transform: scale(0.94); }
+
+/* Fullscreen */
+.canvas-frame:fullscreen, .canvas-frame:-webkit-full-screen {
+  max-height: 100vh;
+  max-width: 100vw;
+  width: 100vw;
+  height: 100vh;
+  padding: 20px;
+  background: #000;
+  border: none;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.canvas-frame:fullscreen canvas, .canvas-frame:-webkit-full-screen canvas {
+  max-height: 94vh !important;
+  max-width: 98vw !important;
+  width: auto !important;
+  height: auto !important;
+}
+.canvas-frame:fullscreen .overlay-btn, .canvas-frame:-webkit-full-screen .overlay-btn {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Crop bar */
+.crop-bar { display: none; flex-direction: column; gap: 8px; padding: 14px 16px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.crop-bar.visible { display: flex; }
+.crop-bar-head { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+.crop-row { display: flex; align-items: center; gap: 12px; }
+.crop-row label { min-width: 76px; color: var(--text-secondary); font-size: 10px; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; flex-shrink: 0; }
+.crop-row input[type=range] { flex: 1; accent-color: var(--accent); height: 4px; cursor: pointer; min-width: 0; }
+.crop-row .val { min-width: 48px; text-align: right; font-variant-numeric: tabular-nums; color: var(--text); font-weight: 700; font-size: 12px; flex-shrink: 0; }
+.crop-row button { padding: 6px 12px; font-size: 12px; }
+
+/* Custom meme panel */
+.custom-meme-panel { display: none; flex-direction: column; gap: 10px; padding: 16px; background: var(--bg-panel); border: 1px solid var(--accent); border-radius: var(--radius-lg); box-shadow: 0 4px 20px rgba(255, 107, 53, 0.25), var(--shadow); }
+.custom-meme-panel.visible { display: flex; }
+.custom-meme-panel h3 { margin: 0; font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+.custom-meme-panel input { width: 100%; font-size: 14px; padding: 10px 12px; }
+.custom-meme-panel .btn-row { display: flex; gap: 8px; }
+.custom-meme-panel .btn-row button { flex: 1; padding: 10px 14px; }
+.custom-meme-panel .cm-hint { font-size: 11px; color: var(--text-muted); font-style: italic; }
+
+/* Text editor */
+.text-editor { position: absolute; z-index: 100; background: rgba(20, 20, 15, 0.96); color: #fff; border: 2px solid var(--accent); border-radius: 4px; padding: 8px 10px; font-family: Arial, sans-serif; font-weight: bold; resize: none; box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.25), 0 8px 32px rgba(255, 107, 53, 0.4); outline: none; line-height: 1.15; min-width: 220px; min-height: 44px; overflow: hidden; }
+
+/* Block menu */
+.block-menu { background: var(--bg-panel); border: 1px solid var(--accent); border-radius: var(--radius); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), 0 0 0 4px rgba(255, 107, 53, 0.2); padding: 6px; display: flex; flex-direction: column; gap: 4px; min-width: 190px; }
+.block-menu button { justify-content: flex-start; padding: 8px 12px; border-radius: var(--radius-sm); text-align: left; font-size: 12px; }
+.block-menu button.danger { background: transparent; color: var(--danger); }
+.block-menu button.danger:hover { background: rgba(217, 74, 74, 0.2); border-color: var(--danger); }
+
+/* Nav */
+.nav-row { display: flex; gap: 8px; align-items: stretch; }
+.nav-row .icon-btn { padding: 12px 16px; min-width: 52px; flex-shrink: 0; font-size: 18px; }
+.counter { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 6px 14px; min-width: 0; }
+.counter input[type=number] { width: 80px; background: transparent; border: none; color: var(--text); font-size: 16px; font-weight: 700; text-align: center; padding: 0; outline: none; font-family: inherit; }
+.counter input[type=number]::-webkit-outer-spin-button, .counter input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.counter input[type=number] { -moz-appearance: textfield; }
+.counter span { color: var(--text-muted); font-size: 12px; white-space: nowrap; }
+
+/* Random button */
+.rand-btn { width: 100%; padding: 15px 22px; font-size: 16px; font-weight: 800; background: linear-gradient(135deg, #ff6b35 0%, #ff8050 28%, #d4a017 52%, #ff8050 76%, #ff6b35 100%); background-size: 220% auto; color: #fff; border: none; border-radius: var(--radius-lg); cursor: pointer; box-shadow: 0 6px 22px rgba(255, 107, 53, 0.35), 0 2px 8px rgba(212, 160, 23, 0.22); transition: all 0.25s ease; letter-spacing: 0.6px; text-transform: uppercase; animation: gradient-shift 7s ease infinite; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); }
+.rand-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(255, 107, 53, 0.55), 0 8px 20px rgba(212, 160, 23, 0.4); }
+.rand-btn:active { transform: translateY(0); }
+@keyframes gradient-shift { 0%, 100% { background-position: 0% center; } 50% { background-position: 100% center; } }
+
+.action-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.action-row button { padding: 12px 8px; flex-direction: column; gap: 4px; font-size: 17px; line-height: 1.15; }
+.action-row button span { font-weight: 600; color: var(--text-secondary); font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+.action-row button:hover span { color: var(--text); }
+@media (max-width: 700px) { .action-row { grid-template-columns: repeat(3, 1fr); } }
+
+/* Panels */
+.panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); }
+.panel summary { padding: 12px 14px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.9px; color: var(--text); cursor: pointer; list-style: none; user-select: none; display: flex; align-items: center; gap: 10px; transition: background 0.15s, color 0.15s; }
+.panel summary::-webkit-details-marker { display: none; }
+.panel summary::before { content: '▸'; font-size: 12px; color: var(--accent); transition: transform 0.2s; display: inline-block; width: 12px; flex-shrink: 0; }
+.panel[open] summary::before { transform: rotate(90deg); }
+.panel summary:hover { background: var(--bg-elevated); }
+.panel-body { padding: 14px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+
+/* Rubrics */
+.rubrics-search { width: 100%; padding: 8px 12px; margin-bottom: 8px; }
+.rubrics-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; max-height: 300px; overflow-y: auto; padding-right: 4px; }
+.rubrics-grid label { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: var(--radius-sm); cursor: pointer; background: var(--bg-input); border: 1px solid transparent; transition: all 0.15s; font-size: 12px; font-weight: 500; min-width: 0; }
+.rubrics-grid label:hover { background: var(--bg-input-hover); border-color: var(--border-hover); }
+.rubrics-grid input[type=checkbox] { accent-color: var(--accent); width: 15px; height: 15px; flex-shrink: 0; cursor: pointer; margin: 0; }
+.rubrics-grid label.inactive { opacity: 0.35; cursor: not-allowed; }
+.rubrics-grid label.active { border-color: var(--accent); background: rgba(255, 107, 53, 0.12); box-shadow: 0 0 0 1px rgba(255, 107, 53, 0.2); }
+.rubrics-grid label > span:not(.cat-count) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
+.rubrics-grid .cat-count { margin-left: auto; color: var(--text-muted); font-size: 11px; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+@media (max-width: 500px) { .rubrics-grid { grid-template-columns: 1fr; } }
+
+.insert-row { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px dashed var(--border); }
+.insert-row .insert-actions { display: flex; gap: 8px; }
+.insert-row .insert-actions button { flex: 1; }
+
+/* Custom block */
+.custom-block-form { display: flex; flex-direction: column; gap: 8px; }
+.custom-block-form input { width: 100%; }
+
+/* Effects */
+.effects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.effects-grid label { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: var(--radius-sm); cursor: pointer; background: var(--bg-input); border: 1px solid transparent; font-size: 12px; font-weight: 500; transition: all 0.15s; }
+.effects-grid label:hover { background: var(--bg-input-hover); border-color: var(--border-hover); }
+.effects-grid label.checked { border-color: var(--accent); background: rgba(255, 107, 53, 0.1); }
+.effects-grid input[type=checkbox] { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; margin: 0; }
+
+/* Favorites */
+.favorites-list { display: flex; flex-direction: column; gap: 6px; max-height: 300px; overflow-y: auto; }
+.fav-item { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--bg-input); border: 1px solid transparent; font-size: 12px; cursor: pointer; transition: all 0.15s; }
+.fav-item:hover { border-color: var(--accent); background: var(--bg-input-hover); }
+.fav-item .fav-title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.fav-item .fav-actions { display: flex; gap: 4px; }
+.fav-item .fav-actions button { padding: 4px 8px; font-size: 11px; }
+.fav-empty { padding: 12px; text-align: center; color: var(--text-muted); font-size: 12px; font-style: italic; }
+
+/* Status */
+.status-bar { display: flex; justify-content: center; }
+.status { font-size: 12px; color: var(--text-secondary); text-align: center; font-weight: 600; padding: 6px 16px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 100px; letter-spacing: 0.3px; min-height: 30px; display: inline-flex; align-items: center; justify-content: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Save bar */
+.save-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+.save-bar > button { flex: 1; padding: 12px 14px; font-size: 13px; min-width: 80px; }
+.save-bar .opt-2x { display: flex; align-items: center; gap: 6px; padding: 8px 12px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.save-bar .opt-2x input[type=checkbox] { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; margin: 0; }
+.save-bar .custom-meme-btn { flex: 1; padding: 12px 14px; font-size: 13px; background: linear-gradient(135deg, #ff6b35 0%, #d4a017 100%); border: none; color: #fff; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; box-shadow: 0 4px 14px rgba(255, 107, 53, 0.35); transition: all 0.2s; min-width: 130px; }
+.save-bar .custom-meme-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(255, 107, 53, 0.5); }
+.save-bar .custom-meme-btn.active { background: linear-gradient(135deg, #d4a017 0%, #ff6b35 100%); }
+
+/* Result */
+#resultWrap { display: none; flex-direction: column; align-items: center; gap: 10px; padding: 16px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+#resultImg { max-width: 100%; max-height: 45vh; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.hint { color: var(--text-muted); font-size: 11px; text-align: center; line-height: 1.5; }
+
+/* Footer */
+.app-footer { display: flex; justify-content: center; padding: 24px 0 8px; border-top: 1px dashed var(--border); margin-top: 12px; }
+.app-footer button { padding: 12px 28px; font-size: 13px; letter-spacing: 0.5px; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #3d372c; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #564f40; }
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* Mobile */
+@media (max-width: 1000px) { .app { padding: 12px; gap: 14px; } .brand-logo { font-size: 42px; letter-spacing: 4px; } .brand-tagline { font-size: 11px; letter-spacing: 1.5px; } .canvas-frame { padding: 8px; } .rand-btn { padding: 14px 18px; font-size: 14px; } .canvas-overlay { top: 14px; } .canvas-overlay.tl { left: 14px; } .canvas-overlay.tr { right: 14px; } .overlay-btn { width: 36px; height: 36px; font-size: 16px; } }
+@media (max-width: 500px) { .brand-logo { font-size: 34px; letter-spacing: 3px; } .brand-tagline { font-size: 10px; } .field-row { flex-direction: column; } .status { font-size: 11px; padding: 5px 12px; } }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="app-header">
+    <div class="brand-logo">ШАТУН</div>
+    <div class="brand-tagline">Жёлтая пресса о туризме</div>
+  </header>
+
+  <main class="app-main">
+    <section class="stage">
+      <div class="canvas-frame" id="canvasFrame">
+        <div class="canvas-overlay tl">
+          <button class="overlay-btn" id="canvasUploadBtn" title="Загрузить фото">📷</button>
+        </div>
+        <div class="canvas-overlay tr">
+          <button class="overlay-btn" id="fullscreenBtn" title="На весь экран">⛶</button>
+        </div>
+        <canvas id="canvas" width="1080" height="1440"></canvas>
+        <input type="file" id="fileInput" accept="image/*" hidden>
+      </div>
+      <div class="canvas-hint" id="canvasHint">Клик по тексту — меню · Тяни текст — двигать · Клик по пустому — загрузить фото · ←/→ листать · R случайный</div>
+
+      <div class="crop-bar" id="cropBar">
+        <div class="crop-bar-head"><span>🖼 Кадрирование</span></div>
+        <div class="crop-row">
+          <label>Масштаб</label>
+          <input type="range" id="zoomSlider" min="100" max="300" value="100">
+          <span class="val" id="zoomValue">100%</span>
+        </div>
+        <div class="crop-row">
+          <label>Сдвиг X</label>
+          <input type="range" id="panXSlider" min="-100" max="100" value="0">
+          <span class="val" id="panXValue">0</span>
+        </div>
+        <div class="crop-row">
+          <label>Сдвиг Y</label>
+          <input type="range" id="panYSlider" min="-100" max="100" value="0">
+          <span class="val" id="panYValue">0</span>
+        </div>
+        <div class="crop-row">
+          <button id="resetCropBtn">↺ Сбросить кадрирование</button>
+        </div>
+      </div>
+
+      <div class="custom-meme-panel" id="customMemePanel">
+        <h3>✏️ Свой мем</h3>
+        <input type="text" id="cmTitle" placeholder="Заголовок (жирный)">
+        <input type="text" id="cmSub" placeholder="Подзаголовок (мелкий, опционально)">
+        <div class="btn-row">
+          <button id="cmAddBtn" class="primary">➕ Добавить блок</button>
+          <button id="cmDoneBtn">✓ Готово</button>
+        </div>
+        <div class="cm-hint">Текст можно перетаскивать мышкой по холсту</div>
+      </div>
+
+      <div class="nav-row">
+        <button id="prevBtn" class="icon-btn" title="Предыдущий (←)">◀</button>
+        <div class="counter">
+          <input type="number" id="numInput" min="1" max="1000" value="1">
+          <span id="counterMax">/ 1000</span>
+        </div>
+        <button id="nextBtn" class="icon-btn" title="Следующий (→)">▶</button>
+      </div>
+
+      <button id="randBtn" class="rand-btn" title="Случайный мем (R)">🎲 Случайный мем</button>
+
+      <div class="action-row">
+        <button id="recolorBtn" title="Сменить цвет">🎨<span>Цвет</span></button>
+        <button id="newTextBtn" title="Другой текст">📝<span>Текст</span></button>
+        <button id="newLayoutBtn" title="Другая раскладка">📐<span>Расклад</span></button>
+        <button id="shuffleAllBtn" title="Пересобрать все мемы">🔀<span>Сборка</span></button>
+        <button id="undoBtn" title="Отменить (Ctrl+Z)">↶<span>Отмена</span></button>
+        <button id="redoBtn" title="Повторить (Ctrl+Y)">↷<span>Повтор</span></button>
+      </div>
+
+      <div class="status-bar">
+        <div class="status" id="status">Загрузка...</div>
+      </div>
+
+      <div class="save-bar">
+        <button id="downloadBtn" class="primary">💾 JPG</button>
+        <button id="downloadPngBtn">🖼 PNG</button>
+        <button id="shareBtn">📤 Поделиться</button>
+        <button id="favBtn">⭐</button>
+        <label class="opt-2x" title="Экспорт в 2× разрешении">
+          <input type="checkbox" id="opt2x"> 2×
+        </label>
+        <button id="customMemeBtn" class="custom-meme-btn" title="Создать свой мем">✏️ Свой мем</button>
+      </div>
+
+      <div id="resultWrap">
+        <div class="hint">Если скачивание блокируется — сохрани картинку вручную (долгий тап / ПКМ → Сохранить).</div>
+        <img id="resultImg" alt="Готовый мем">
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <section class="card">
+        <h3 class="card-title">⚙ Настройки</h3>
+        <div class="field-row">
+          <div class="field">
+            <span class="field-label">Тема</span>
+            <select id="activitySelect">
+              <option value="all">🌍 Все</option>
+              <option value="hiking">🥾 Пешки</option>
+              <option value="mountains">⛰ Горы</option>
+              <option value="water">🌊 Сплавы</option>
+              <option value="ski">⛷ Лыжи</option>
+              <option value="bike">🚴 Вело</option>
+              <option value="caving">🕳 Спелео</option>
+              <option value="skyrunning">🏃 Скайраннинг</option>
+            </select>
+          </div>
+          <div class="field">
+            <span class="field-label">Формат</span>
+            <select id="formatSelect">
+              <option value="3:4">3:4 (1080×1440)</option>
+              <option value="4:3">4:3 (1440×1080)</option>
+              <option value="1:1">1:1 (1080×1080)</option>
+              <option value="16:9">16:9 (1920×1080)</option>
+              <option value="9:16">9:16 (1080×1920)</option>
+              <option value="2:3">2:3 (1080×1620)</option>
+              <option value="3:2">3:2 (1620×1080)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <span class="field-label">Шапка</span>
+          <select id="mastheadSelect">
+            <option value="ШАТУН">ШАТУН</option>
+            <option value="SHATUN">SHATUN</option>
+            <option value="TURIST">TURIST</option>
+          </select>
+        </div>
+      </section>
+
+      <details class="panel" open>
+        <summary>📚 Рубрики</summary>
+        <div class="panel-body">
+          <input type="text" id="rubricSearch" class="rubrics-search" placeholder="🔍 Поиск по рубрикам...">
+          <div class="rubrics-grid" id="rubricsGrid"></div>
+          <div class="insert-row">
+            <span class="field-label">Вставить блок в текущий мем</span>
+            <select id="insertRubricSelect"></select>
+            <div class="insert-actions">
+              <button id="insertBtn" class="primary">➕ Вставить</button>
+              <button id="resetRubricsBtn">↺ Сброс</button>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="panel">
+        <summary>📝 Свой блок</summary>
+        <div class="panel-body">
+          <div class="custom-block-form">
+            <input type="text" id="customTitle" placeholder="Заголовок (жирный)">
+            <input type="text" id="customSub" placeholder="Подзаголовок (мелкий)">
+            <button id="addCustomBtn" class="primary">➕ Добавить в текущий мем</button>
+            <div class="hint">Блок попадёт в пул и в текущий мем.</div>
+          </div>
+        </div>
+      </details>
+
+      <details class="panel">
+        <summary>🎨 Эффекты</summary>
+        <div class="panel-body">
+          <div class="effects-grid" id="effectsGrid"></div>
+          <div class="field">
+            <span class="field-label">Водяной знак (опционально)</span>
+            <input type="text" id="watermarkInput" placeholder="@ваш_ник" maxlength="40">
+          </div>
+        </div>
+      </details>
+
+      <details class="panel">
+        <summary>🖌 Цвет и шрифт</summary>
+        <div class="panel-body">
+          <div class="field-row">
+            <div class="field">
+              <span class="field-label">Цвет текста</span>
+              <input type="color" id="customTextColor" value="#ff6b35">
+            </div>
+            <div class="field">
+              <span class="field-label">Цвет плашки</span>
+              <input type="color" id="customBgColor" value="#000000">
+            </div>
+          </div>
+          <div class="field-row">
+            <button id="applyColorsBtn" class="primary" style="flex:1">✓ Применить</button>
+            <button id="resetColorsBtn" style="flex:1">↺ Сброс</button>
+          </div>
+          <div class="crop-row">
+            <label>Шрифт</label>
+            <input type="range" id="fontScaleSlider" min="70" max="130" value="100">
+            <span class="val" id="fontScaleValue">100%</span>
+          </div>
+        </div>
+      </details>
+
+      <details class="panel">
+        <summary>⭐ Избранное</summary>
+        <div class="panel-body">
+          <div class="favorites-list" id="favoritesList">
+            <div class="fav-empty">Нет избранных мемов</div>
+          </div>
+        </div>
+      </details>
+    </aside>
+  </main>
+
+  <footer class="app-footer">
+    <button id="openBtn">📤 Открыть JPG в новой вкладке</button>
+  </footer>
+</div>
+
+<script>
+'use strict';
+
+/* ============ DOM ============ */
+var canvas = document.getElementById('canvas');
+var ctx = canvas.getContext('2d');
+var statusEl = document.getElementById('status');
+var resultWrap = document.getElementById('resultWrap');
+var resultImg = document.getElementById('resultImg');
+var numInput = document.getElementById('numInput');
+var formatSelect = document.getElementById('formatSelect');
+var mastheadSelect = document.getElementById('mastheadSelect');
+var rubricsGrid = document.getElementById('rubricsGrid');
+var rubricSearch = document.getElementById('rubricSearch');
+var insertRubricSelect = document.getElementById('insertRubricSelect');
+var activitySelect = document.getElementById('activitySelect');
+var canvasFrame = document.getElementById('canvasFrame');
+var fileInput = document.getElementById('fileInput');
+var counterMax = document.getElementById('counterMax');
+var effectsGrid = document.getElementById('effectsGrid');
+var watermarkInput = document.getElementById('watermarkInput');
+var customTitle = document.getElementById('customTitle');
+var customSub = document.getElementById('customSub');
+var favoritesList = document.getElementById('favoritesList');
+var fontScaleSlider = document.getElementById('fontScaleSlider');
+var fontScaleValue = document.getElementById('fontScaleValue');
+var customTextColor = document.getElementById('customTextColor');
+var customBgColor = document.getElementById('customBgColor');
+var opt2x = document.getElementById('opt2x');
+var cropBar = document.getElementById('cropBar');
+var customMemePanel = document.getElementById('customMemePanel');
+var customMemeBtn = document.getElementById('customMemeBtn');
+var cmTitle = document.getElementById('cmTitle');
+var cmSub = document.getElementById('cmSub');
+
+/* ============ State ============ */
+var MEME_COUNT = 1000;
+var COOLDOWN = 40;
+var STORAGE_KEY = 'shatun_meme_v5';
+var RS = 1;
+
+var state = {
+  currentImage: null,
+  currentIndex: 0,
+  formatMode: '3:4',
+  mastheadText: 'ШАТУН',
+  activityMode: 'all',
+  imgZoom: 1,
+  imgPanX: 0,
+  imgPanY: 0,
+  fontScale: 1.0,
+  activeCategories: {},
+  memes: [],
+  activePool: [],
+  lastUsed: {},
+  order: [],
+  customBlocks: [],
+  favorites: [],
+  options: {
+    filmGrain: false,
+    tilt: false,
+    exclusiveStamp: false
+  },
+  customMemeMode: false
+};
+
+var hitBoxes = [];
+var editingState = null;
+var blockMenuEl = null;
+var currentHit = null;
+var dragState = null;
+var lastEditEndTime = 0;
+var filmGrainPatternCache = null;
+var saveTimeout = null;
+var statusTimer = null;
+var drawRaf = null;
+var wrapCache = {};
+
+/* ============ Activity & Formats ============ */
+var ACTIVITY_MODES = {
+  'all': { name: 'Все', tags: ['all', 'hiking', 'mountains', 'water', 'ski', 'bike', 'caving', 'skyrunning'] },
+  'hiking': { name: 'Пешки', tags: ['all', 'hiking'] },
+  'mountains': { name: 'Горы', tags: ['all', 'mountains'] },
+  'water': { name: 'Сплавы', tags: ['all', 'water'] },
+  'ski': { name: 'Лыжи', tags: ['all', 'ski'] },
+  'bike': { name: 'Вело', tags: ['all', 'bike'] },
+  'caving': { name: 'Спелео', tags: ['all', 'caving'] },
+  'skyrunning': { name: 'Скайраннинг', tags: ['all', 'skyrunning'] }
+};
+
+var FORMATS = {
+  '3:4': [1080, 1440],
+  '4:3': [1440, 1080],
+  '1:1': [1080, 1080],
+  '16:9': [1920, 1080],
+  '9:16': [1080, 1920],
+  '2:3': [1080, 1620],
+  '3:2': [1620, 1080]
+};
+
+function isVerticalFormat(f) {
+  return f === '3:4' || f === '9:16' || f === '2:3' || f === '1:1';
+}
+
+var PALETTES = [
+  { text: '#ff6b35', bg: '#000000', name: 'оранж/чёрный' },
+  { text: '#ffd700', bg: '#000000', name: 'золото/чёрный' },
+  { text: '#39ff14', bg: '#000000', name: 'кислотный/чёрный' },
+  { text: '#ff1e88', bg: '#000000', name: 'розовый/чёрный' },
+  { text: '#00e5ff', bg: '#000000', name: 'циан/чёрный' },
+  { text: '#ffffff', bg: '#000000', name: 'белый/чёрный' },
+  { text: '#ff3344', bg: '#000000', name: 'алый/чёрный' },
+  { text: '#a2ff00', bg: '#111111', name: 'лайм/тёмный' },
+  { text: '#c2185b', bg: '#ffffff', name: 'маджента/белый' },
+  { text: '#d32f2f', bg: '#ffffff', name: 'красный/белый' },
+  { text: '#e66000', bg: '#ffffff', name: 'оранж/белый' },
+  { text: '#9a94ff', bg: '#ffffff', name: 'лаванда/белый' },
+  { text: '#00897b', bg: '#ffffff', name: 'бирюза/белый' },
+  { text: '#4d6bff', bg: '#000000', name: 'синий/чёрный' },
+  { text: '#e91e63', bg: '#ffffff', name: 'роза/белый' },
+  { text: '#9c27b0', bg: '#000000', name: 'фиолет/чёрный' },
+  { text: '#00bcd4', bg: '#000000', name: 'тиль/чёрный' },
+  { text: '#1565c0', bg: '#ffffff', name: 'кобальт/белый' }
+];
+
+var CATEGORIES = [];
+
+/* ============ Utils ============ */
+function normLine(s) {
+  if (!s) return '';
+  return String(s).toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9]+/gi, ' ').trim();
+}
+function getBlockLines(block) {
+  var lines = [];
+  if (block[0]) { var n = normLine(block[0]); if (n) lines.push(n); }
+  if (block[1]) {
+    var parts = String(block[1]).split('\n');
+    for (var i = 0; i < parts.length; i++) {
+      var n2 = normLine(parts[i]);
+      if (n2) lines.push(n2);
+    }
+  }
+  if (block[2]) { var n3 = normLine(block[2]); if (n3) lines.push(n3); }
+  return lines;
+}
+function cacheBlock(block) {
+  if (block._lines) return;
+  block._lines = getBlockLines(block);
+  var first = block[0] || '';
+  var dash = first.indexOf('-');
+  block._stem = dash > 0 ? first.substring(0, dash).toLowerCase() : '';
+}
+function forEachCategoryBlock(fn) {
+  for (var i = 0; i < CATEGORIES.length; i++) {
+    var cat = CATEGORIES[i];
+    for (var j = 0; j < cat.blocks.length; j++) {
+      fn(cat, cat.blocks[j], j);
+    }
+  }
+}
+function categoryMatchesActivity(cat) {
+  var mode = ACTIVITY_MODES[state.activityMode] || ACTIVITY_MODES.all;
+  for (var i = 0; i < cat.types.length; i++) {
+    for (var j = 0; j < mode.tags.length; j++) {
+      if (cat.types[i] === mode.tags[j]) return true;
+    }
+  }
+  return false;
+}
+function rebuildPool() {
+  state.activePool = [];
+  for (var i = 0; i < CATEGORIES.length; i++) {
+    var cat = CATEGORIES[i];
+    if (!state.activeCategories[cat.id]) continue;
+    if (!categoryMatchesActivity(cat)) continue;
+    for (var j = 0; j < cat.blocks.length; j++) {
+      cacheBlock(cat.blocks[j]);
+      state.activePool.push({
+        catId: cat.id, catName: cat.name,
+        key: cat.id + '_' + j, block: cat.blocks[j]
+      });
+    }
+  }
+  for (var k = 0; k < state.customBlocks.length; k++) {
+    var cb = state.customBlocks[k];
+    cacheBlock(cb.block);
+    state.activePool.push({
+      catId: 'custom', catName: 'Мои', key: cb.key, block: cb.block
+    });
+  }
+  state.order = [];
+  for (var m = 0; m < state.activePool.length; m++) state.order.push(m);
+  for (var n = state.order.length - 1; n > 0; n--) {
+    var r = Math.floor(Math.random() * (n + 1));
+    var tmp = state.order[n]; state.order[n] = state.order[r]; state.order[r] = tmp;
+  }
+}
+function isCouponBlock(block) {
+  return (block._lines && block._lines[0] && block._lines[0].indexOf('подарок читателям') === 0) || false;
+}
+function makeKeySig(blocks) {
+  var keys = [];
+  for (var i = 0; i < blocks.length; i++) keys.push(blocks[i].key);
+  keys.sort();
+  return keys.join('|');
+}
+function makeContentSig(blocks) {
+  var all = [];
+  for (var i = 0; i < blocks.length; i++) {
+    var lines = blocks[i].block._lines || getBlockLines(blocks[i].block);
+    for (var j = 0; j < lines.length; j++) all.push(lines[j]);
+  }
+  all.sort();
+  return all.join('|');
+}
+
+function pickCombination(wantCount, m, cooldown, usedSigs, usedContentSigs, forbiddenKeys, forbiddenLines) {
+  var poolLen = state.activePool.length;
+  if (poolLen < wantCount) return null;
+  var startCursor = Math.floor(Math.random() * poolLen);
+  var chosen = [];
+  var usedLines = {};
+  var usedKeys = {};
+  var usedStems = {};
+  var couponUsed = false;
+  var scan = 0;
+  while (chosen.length < wantCount && scan < poolLen) {
+    var p = state.activePool[state.order[(startCursor + scan) % poolLen]];
+    scan++;
+    if (!p) continue;
+    if (usedKeys[p.key]) continue;
+    if (forbiddenKeys && forbiddenKeys[p.key]) continue;
+    var isC = isCouponBlock(p.block);
+    if (isC && couponUsed) continue;
+    if (forbiddenKeys === undefined) {
+      var lu = state.lastUsed[p.key];
+      if (lu === undefined) lu = -9999;
+      if (m - lu <= cooldown) continue;
+    }
+    var lines = p.block._lines || getBlockLines(p.block);
+    var dup = false;
+    for (var l = 0; l < lines.length; l++) {
+      if (usedLines[lines[l]]) { dup = true; break; }
+      if (forbiddenLines && forbiddenLines[lines[l]]) { dup = true; break; }
+    }
+    if (dup) continue;
+    var stem = p.block._stem || '';
+    if (stem && usedStems[stem]) continue;
+    chosen.push(p);
+    usedKeys[p.key] = true;
+    if (stem) usedStems[stem] = true;
+    for (var l2 = 0; l2 < lines.length; l2++) usedLines[lines[l2]] = true;
+    if (isC) couponUsed = true;
+  }
+  if (chosen.length < wantCount) return null;
+  if (usedSigs[makeKeySig(chosen)]) return null;
+  if (usedContentSigs[makeContentSig(chosen)]) return null;
+  return chosen;
+}
+
+function pickFallback(wantCount, usedSigs, usedContentSigs) {
+  if (state.activePool.length < wantCount) return null;
+  for (var retry = 0; retry < 25; retry++) {
+    var chosen = [];
+    var usedK = {};
+    var attempts = 0;
+    while (chosen.length < wantCount && attempts < 200) {
+      attempts++;
+      var p = state.activePool[Math.floor(Math.random() * state.activePool.length)];
+      if (!p) continue;
+      if (usedK[p.key]) continue;
+      chosen.push(p);
+      usedK[p.key] = true;
+    }
+    if (chosen.length < wantCount) continue;
+    if (usedSigs[makeKeySig(chosen)]) continue;
+    if (usedContentSigs[makeContentSig(chosen)]) continue;
+    return chosen;
+  }
+  return null;
+}
+
+function recomputeLastUsed() {
+  state.lastUsed = {};
+  for (var i = 0; i < state.memes.length; i++) {
+    var blocks = state.memes[i].blocks;
+    for (var j = 0; j < blocks.length; j++) state.lastUsed[blocks[j].key] = i;
+  }
+}
+
+function cloneBlock(b) {
+  return Array.isArray(b) ? b.slice() : b;
+}
+
+function buildMemes() {
+  state.memes = [];
+  state.lastUsed = {};
+  if (state.activePool.length < 3) {
+    counterMax.textContent = '/ 0';
+    numInput.max = '1';
+    return;
+  }
+  var effectiveCooldown = Math.min(COOLDOWN, Math.max(0, Math.floor(state.activePool.length / 6)));
+  var usedSigs = {};
+  var usedContentSigs = {};
+  for (var m = 0; m < MEME_COUNT; m++) {
+    var wantCount = (m % 4 === 0) ? 6 : 5;
+    if (wantCount > state.activePool.length) wantCount = state.activePool.length;
+    var chosen = null;
+    for (var tries = 0; tries < 12 && !chosen; tries++) {
+      chosen = pickCombination(wantCount, m, effectiveCooldown, usedSigs, usedContentSigs);
+    }
+    if (!chosen) chosen = pickFallback(wantCount, usedSigs, usedContentSigs);
+    if (!chosen) continue;
+    usedSigs[makeKeySig(chosen)] = true;
+    usedContentSigs[makeContentSig(chosen)] = true;
+    for (var u = 0; u < chosen.length; u++) state.lastUsed[chosen[u].key] = m;
+    var prev = state.memes.length > 0 ? state.memes[state.memes.length - 1] : null;
+    var palIdx = Math.floor(Math.random() * PALETTES.length);
+    if (prev && palIdx === prev.paletteIndex && PALETTES.length > 1) palIdx = (palIdx + 1) % PALETTES.length;
+    var layIdx = Math.floor(Math.random() * 6);
+    if (prev && layIdx === prev.layoutIndex) layIdx = (layIdx + 1) % 6;
+    var blocks = [];
+    var couponSeen = false;
+    for (var bi = 0; bi < chosen.length; bi++) {
+      if (isCouponBlock(chosen[bi].block)) {
+        if (couponSeen) continue;
+        couponSeen = true;
+      }
+      blocks.push({
+        key: chosen[bi].key, catId: chosen[bi].catId,
+        catName: chosen[bi].catName, block: cloneBlock(chosen[bi].block)
+      });
+    }
+    state.memes.push({
+      id: state.memes.length + 1,
+      paletteIndex: palIdx, layoutIndex: layIdx,
+      blocks: blocks, customColors: null,
+      history: [], historyIndex: -1
+    });
+  }
+  recomputeLastUsed();
+  counterMax.textContent = '/ ' + state.memes.length;
+  numInput.max = Math.max(1, state.memes.length);
+}
+
+/* ============ History ============ */
+function serializeMeme(meme) {
+  return {
+    paletteIndex: meme.paletteIndex,
+    layoutIndex: meme.layoutIndex,
+    keys: meme.blocks.map(function(b) { return b.key; }),
+    positions: meme.blocks.map(function(b) { return b.pos || null; }),
+    customColors: meme.customColors ? { text: meme.customColors.text, bg: meme.customColors.bg } : null
+  };
+}
+
+function blockFromKey(key) {
+  var found = findBlockByKey(key);
+  if (!found) return null;
+  cacheBlock(found.block);
+  return { key: found.key, catId: found.catId, catName: found.catName, block: cloneBlock(found.block) };
+}
+
+function applyMemeState(meme, snap) {
+  meme.paletteIndex = snap.paletteIndex;
+  meme.layoutIndex = snap.layoutIndex;
+  var list = snap.keys || (snap.blocks && snap.blocks.map(function(b) { return b.key; }));
+  var positions = snap.positions || [];
+  meme.blocks = [];
+  if (list) {
+    for (var i = 0; i < list.length; i++) {
+      var b = blockFromKey(list[i]);
+      if (b) {
+        if (positions[i]) b.pos = positions[i];
+        meme.blocks.push(b);
+      }
+    }
+  }
+  if (!meme.blocks.length && snap.blocks) {
+    for (var j = 0; j < snap.blocks.length; j++) {
+      var b2 = blockFromKey(snap.blocks[j].key);
+      if (b2) meme.blocks.push(b2);
+    }
+  }
+  meme.customColors = snap.customColors ? { text: snap.customColors.text, bg: snap.customColors.bg } : null;
+}
+
+function pushHistory() {
+  var meme = state.memes[state.currentIndex];
+  if (!meme) return;
+  if (!meme.history) meme.history = [];
+  if (meme.historyIndex === undefined) meme.historyIndex = -1;
+  if (meme.historyIndex < meme.history.length - 1) {
+    meme.history = meme.history.slice(0, meme.historyIndex + 1);
+  }
+  meme.history.push(JSON.stringify(serializeMeme(meme)));
+  if (meme.history.length > 20) {
+    meme.history.shift();
+  } else {
+    meme.historyIndex++;
+  }
+  scheduleSave();
+}
+
+function undo() {
+  var meme = state.memes[state.currentIndex];
+  if (!meme || !meme.history || meme.historyIndex <= 0) {
+    showStatus('⚠ Отменять нечего');
+    return;
+  }
+  meme.historyIndex--;
+  var snap = JSON.parse(meme.history[meme.historyIndex]);
+  applyMemeState(meme, snap);
+  drawMeme(state.currentIndex);
+  showStatus('↶ Отменено');
+  scheduleSave();
+}
+
+function redo() {
+  var meme = state.memes[state.currentIndex];
+  if (!meme || !meme.history || meme.historyIndex >= meme.history.length - 1) {
+    showStatus('⚠ Повторять нечего');
+    return;
+  }
+  meme.historyIndex++;
+  var snap = JSON.parse(meme.history[meme.historyIndex]);
+  applyMemeState(meme, snap);
+  drawMeme(state.currentIndex);
+  showStatus('↷ Повторено');
+  scheduleSave();
+}
+
+/* ============ Persistence ============ */
+function scheduleSave() {
+  clearTimeout(saveTimeout);
+  saveTimeout = setTimeout(saveState, 600);
+}
+
+function saveState() {
+  try {
+    var toSave = {
+      formatMode: state.formatMode,
+      mastheadText: state.mastheadText,
+      activityMode: state.activityMode,
+      fontScale: state.fontScale,
+      order: state.order,
+      activeCategories: state.activeCategories,
+      options: state.options,
+      customBlocks: state.customBlocks.map(function(cb) {
+        return { key: cb.key, block: Array.isArray(cb.block) ? cb.block.slice() : cb.block };
+      }),
+      favorites: state.favorites,
+      currentIndex: state.currentIndex
+    };
+    var payload = JSON.stringify(toSave);
+    if (payload.length > 4500000) {
+      toSave.favorites = toSave.favorites.slice(-20);
+      payload = JSON.stringify(toSave);
+    }
+    localStorage.setItem(STORAGE_KEY, payload);
+  } catch (e) {}
+}
+
+function loadState() {
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw);
+  } catch (e) {
+    return null;
+  }
+}
+
+function defaultStatusText() {
+  var meme = state.memes[state.currentIndex];
+  if (!meme) return 'Готово';
+  var palette = PALETTES[meme.paletteIndex];
+  if (meme.customColors) palette = { name: 'своя' };
+  var modeName = (ACTIVITY_MODES[state.activityMode] || ACTIVITY_MODES.all).name;
+  return 'Мем ' + meme.id + ' из ' + state.memes.length + '  \u00b7  ' + modeName + '  \u00b7  ' + state.formatMode + '  \u00b7  ' + (palette ? palette.name : '');
+}
+
+function showStatus(msg) {
+  clearTimeout(statusTimer);
+  statusEl.textContent = msg;
+  statusTimer = setTimeout(function() { statusEl.textContent = defaultStatusText(); }, 3000);
+}
+
+/* ============ Render ============ */
+function drawImageCoverWithCrop(W, H) {
+  if (!state.currentImage) return;
+  var img = state.currentImage;
+  var imgRatio = img.width / img.height;
+  var canvasRatio = W / H;
+  var baseW, baseH;
+  if (imgRatio > canvasRatio) { baseH = H; baseW = baseH * imgRatio; }
+  else { baseW = W; baseH = baseW / imgRatio; }
+  var w = baseW * state.imgZoom;
+  var h = baseH * state.imgZoom;
+  var overflowX = Math.max(0, w - W);
+  var overflowY = Math.max(0, h - H);
+  var offsetX = (state.imgPanX / 100) * overflowX / 2;
+  var offsetY = (state.imgPanY / 100) * overflowY / 2;
+  var x = (W - w) / 2 + offsetX;
+  var y = (H - h) / 2 + offsetY;
+  ctx.drawImage(img, x, y, w, h);
+}
+
+function wrapText(text, maxW, font) {
+  var ck = font + '|' + maxW + '|' + text;
+  if (wrapCache[ck]) return wrapCache[ck];
+  ctx.font = font;
+  var words = String(text).split(/\s+/);
+  var lines = [];
+  var cur = '';
+  for (var i = 0; i < words.length; i++) {
+    var word = words[i];
+    if (!word) continue;
+    var test = cur ? cur + ' ' + word : word;
+    if (ctx.measureText(test).width <= maxW) cur = test;
+    else {
+      if (cur) { lines.push(cur); cur = ''; }
+      if (ctx.measureText(word).width > maxW) {
+        var chars = word.split('');
+        var chunk = '';
+        for (var c = 0; c < chars.length; c++) {
+          var t2 = chunk + chars[c];
+          if (ctx.measureText(t2).width > maxW && chunk) { lines.push(chunk); chunk = chars[c]; }
+          else chunk = t2;
+        }
+        cur = chunk;
+      } else cur = word;
+    }
+  }
+  if (cur) lines.push(cur);
+  wrapCache[ck] = lines;
+  return lines;
+}
+
+function drawPlate(text, x, y, bold, size, align, maxW, palette, hitInfo, tilt) {
+  var font = (bold ? 'bold ' : 'normal ') + size + 'px Arial, sans-serif';
+  var lines = wrapText(text, maxW, font);
+  var lineH = Math.round(size * 1.12);
+  var padX = Math.round(size * 0.32);
+  var padY = Math.round(size * 0.22);
+  var maxLineW = 0;
+  ctx.font = font;
+  for (var i = 0; i < lines.length; i++) {
+    var w = ctx.measureText(lines[i]).width;
+    if (w > maxLineW) maxLineW = w;
+  }
+  var bw = Math.min(maxW, maxLineW) + padX * 2;
+  var bh = lines.length * lineH + padY * 2;
+  var bx = (align === 'right') ? x - bw : x;
+  if (bx < 8 * RS) bx = 8 * RS;
+  if (bx + bw > canvas.width - 8 * RS) bx = canvas.width - 8 * RS - bw;
+
+  if (hitInfo && hitInfo.blockIdx >= 0) {
+    hitBoxes.push({
+      x: bx, y: y, w: bw, h: bh,
+      blockIdx: hitInfo.blockIdx,
+      partIdx: hitInfo.partIdx,
+      size: size
+    });
+  }
+
+  if (tilt) {
+    var cx = bx + bw / 2;
+    var cy = y + bh / 2;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(tilt * Math.PI / 180);
+    ctx.translate(-cx, -cy);
+    ctx.fillStyle = palette.bg;
+    ctx.fillRect(bx, y, bw, bh);
+    ctx.fillStyle = palette.text;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.font = font;
+    for (var j = 0; j < lines.length; j++) ctx.fillText(lines[j], bx + padX, y + padY + j * lineH);
+    ctx.restore();
+  } else {
+    ctx.fillStyle = palette.bg;
+    ctx.fillRect(bx, y, bw, bh);
+    ctx.fillStyle = palette.text;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.font = font;
+    for (var j2 = 0; j2 < lines.length; j2++) ctx.fillText(lines[j2], bx + padX, y + padY + j2 * lineH);
+  }
+  return bh;
+}
+
+function getBlockParts(block, scale, vertical) {
+  var parts = [];
+  var fs = state.fontScale;
+  var tSize = (vertical ? 38 : 32) * scale * fs * RS;
+  var sSize = (vertical ? 24 : 21) * scale * fs * RS;
+  var fSize = 15 * scale * fs * RS;
+  parts.push({ text: block[0], bold: true, size: tSize, gap: 5 * scale * RS, partIdx: 0 });
+  if (block[1]) {
+    var subLines = String(block[1]).split('\n');
+    for (var i = 0; i < subLines.length; i++) {
+      if (subLines[i].trim()) {
+        parts.push({ text: subLines[i], bold: false, size: sSize, gap: 4 * scale * RS, partIdx: 1 });
+      }
+    }
+  }
+  if (block[2]) {
+    parts.push({ text: block[2], bold: false, size: fSize, gap: 4 * scale * RS, partIdx: 2 });
+  }
+  return parts;
+}
+
+function measureBlock(block, scale, maxW, vertical) {
+  var parts = getBlockParts(block, scale, vertical);
+  var totalH = 0;
+  var maxBw = 0;
+  for (var i = 0; i < parts.length; i++) {
+    var p = parts[i];
+    var font = (p.bold ? 'bold ' : 'normal ') + p.size + 'px Arial, sans-serif';
+    var lines = wrapText(p.text, maxW, font);
+    var lineH = Math.round(p.size * 1.12);
+    var padX = Math.round(p.size * 0.32);
+    var padY = Math.round(p.size * 0.22);
+    var maxLineW = 0;
+    ctx.font = font;
+    for (var j = 0; j < lines.length; j++) {
+      var w = ctx.measureText(lines[j]).width;
+      if (w > maxLineW) maxLineW = w;
+    }
+    var bw = Math.min(maxW, maxLineW) + padX * 2;
+    var bh = lines.length * lineH + padY * 2;
+    totalH += bh + p.gap;
+    if (bw > maxBw) maxBw = bw;
+  }
+  if (parts.length) totalH -= parts[parts.length - 1].gap;
+  return { w: maxBw, h: totalH, parts: parts };
+}
+
+function drawBlock(blockObj, blockIdx, x, y, align, maxW, scale, palette, vertical, tilt) {
+  var block = blockObj.block || blockObj;
+  var parts = getBlockParts(block, scale, vertical);
+  var customPos = blockObj.pos;
+
+  var drawX, drawY, drawAlign;
+  if (customPos) {
+    drawX = customPos.x * canvas.width;
+    drawY = customPos.y * canvas.height;
+    drawAlign = 'left';
+  } else {
+    drawX = x; drawY = y; drawAlign = align;
+  }
+
+  var cy = drawY;
+  for (var i = 0; i < parts.length; i++) {
+    var p = parts[i];
+    var hitInfo = (blockIdx >= 0) ? { blockIdx: blockIdx, partIdx: p.partIdx } : null;
+    var h = drawPlate(p.text, drawX, cy, p.bold, p.size, drawAlign, maxW, palette, hitInfo, tilt);
+    cy += h + p.gap;
+  }
+  return cy - (parts.length ? parts[parts.length - 1].gap : 0);
+}
+
+function drawMasthead(W, H, palette) {
+  ctx.font = 'bold 100px Georgia, "Times New Roman", serif';
+  var wPerPx = ctx.measureText(state.mastheadText).width / 100;
+  if (!wPerPx) wPerPx = 3.5;
+  var maxByW = (W * 0.93) / wPerPx;
+  var maxByH = H * 0.145;
+  var mastSize = Math.min(maxByW, maxByH);
+  ctx.font = 'bold ' + mastSize + 'px Georgia, "Times New Roman", serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'alphabetic';
+  var metrics = ctx.measureText(state.mastheadText);
+  var actualAscent = metrics.actualBoundingBoxAscent || mastSize * 0.72;
+  var actualDescent = metrics.actualBoundingBoxDescent || mastSize * 0.22;
+  var mastTop = 8 * RS;
+  var mastBaselineY = mastTop + actualAscent;
+  ctx.fillStyle = palette.text;
+  ctx.fillText(state.mastheadText, W / 2, mastBaselineY);
+  return mastBaselineY + actualDescent + 6 * RS;
+}
+
+function drawCoupon(coupon, blockIdx, W, H, y, palette, vertical, tilt) {
+  var margin = Math.round(W * 0.018);
+  ctx.save();
+  ctx.strokeStyle = palette.text;
+  ctx.setLineDash([13 * RS, 9 * RS]);
+  ctx.lineWidth = 3.5 * RS;
+  ctx.beginPath();
+  ctx.moveTo(0, y - 8 * RS);
+  ctx.lineTo(W, y - 8 * RS);
+  ctx.stroke();
+  ctx.restore();
+  ctx.font = (vertical ? 52 : 46) * RS + 'px serif';
+  ctx.fillStyle = palette.text;
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'bottom';
+  ctx.fillText('✂', W - 18 * RS, y - 8 * RS);
+  drawBlock(coupon, blockIdx, margin, y, 'left', W - margin * 2, 1, palette, vertical, tilt);
+}
+
+var SIDE_PATTERNS = [
+  [{s:'L',i:0},    {s:'R',i:0},    {s:'L',i:0.14}, {s:'R',i:0.14}, {s:'L',i:0},   {s:'R',i:0.08}],
+  [{s:'R',i:0},    {s:'L',i:0},    {s:'R',i:0.16}, {s:'L',i:0.10}, {s:'R',i:0},   {s:'L',i:0.12}],
+  [{s:'L',i:0.08}, {s:'R',i:0.10}, {s:'L',i:0},    {s:'R',i:0},    {s:'L',i:0.16},{s:'R',i:0.06}],
+  [{s:'R',i:0.10}, {s:'L',i:0.06}, {s:'R',i:0},    {s:'L',i:0.14}, {s:'R',i:0},   {s:'L',i:0.10}],
+  [{s:'L',i:0},    {s:'L',i:0.06}, {s:'L',i:0},    {s:'L',i:0.10}, {s:'L',i:0},   {s:'L',i:0.04}],
+  [{s:'R',i:0},    {s:'R',i:0.06}, {s:'R',i:0},    {s:'R',i:0.10}, {s:'R',i:0},   {s:'R',i:0.04}]
+];
+
+function layoutVerticalEven(blocks, blockIndices, coupons, couponIndices, W, H, mastBottom, palette, layoutIndex, tilts) {
+  var margin = Math.round(W * 0.018);
+  var maxW = Math.round(W * 0.66);
+  var couponReserve = 0;
+  if (coupons.length) {
+    var cm = measureBlock(coupons[0].block, 1, W - margin * 2, true);
+    couponReserve = cm.h + 56 * RS;
+  }
+  var availTop = mastBottom + 14 * RS;
+  var availBottom = H - 14 * RS - couponReserve;
+  var availH = availBottom - availTop;
+  if (availH < 60 * RS) availH = 60 * RS;
+  var n = blocks.length;
+  var scale = 1.0;
+  var minGap = 8 * RS;
+  function measureSet(sc) {
+    var sum = 0;
+    var arr = [];
+    for (var i = 0; i < n; i++) {
+      var m = measureBlock(blocks[i].block, sc, maxW, true);
+      arr.push(m);
+      sum += m.h;
+    }
+    return { arr: arr, sum: sum };
+  }
+  var ms = measureSet(scale);
+  while (scale > 0.45) {
+    var required = ms.sum + Math.max(0, n - 1) * minGap;
+    if (required <= availH) break;
+    scale -= 0.02;
+    ms = measureSet(scale);
+  }
+  var sumH = ms.sum;
+  var gap = 0;
+  if (n > 1) {
+    gap = (availH - sumH) / (n - 1);
+    if (gap < minGap) gap = minGap;
+  }
+  var pattern = SIDE_PATTERNS[layoutIndex % SIDE_PATTERNS.length];
+  var totalUsed = sumH + Math.max(0, n - 1) * gap;
+  var startY = availTop;
+  if (totalUsed < availH && n > 0) startY = availTop + (availH - totalUsed) / 2;
+  var y = startY;
+  for (var i = 0; i < n; i++) {
+    var pat = pattern[i % pattern.length];
+    var indentPx = pat.i * W;
+    var align = pat.s === 'L' ? 'left' : 'right';
+    var x = pat.s === 'L' ? (margin + indentPx) : (W - margin - indentPx);
+    drawBlock(blocks[i], blockIndices[i], x, y, align, maxW, scale, palette, true, tilts ? tilts[i] : 0);
+    y += ms.arr[i].h + gap;
+  }
+  if (coupons.length) {
+    drawCoupon(coupons[0], couponIndices[0], W, H, H - 14 * RS - couponReserve + 28 * RS, palette, true, tilts && tilts.length ? tilts[tilts.length - 1] : 0);
+  }
+}
+
+function layoutHorizontalEven(blocks, blockIndices, coupons, couponIndices, W, H, mastBottom, palette, layoutIndex, tilts) {
+  var margin = Math.round(W * 0.02);
+  var maxW = Math.round((W - margin * 3) / 2);
+  var couponReserve = 0;
+  if (coupons.length) {
+    var cm = measureBlock(coupons[0].block, 1, W - margin * 2, false);
+    couponReserve = cm.h + 50 * RS;
+  }
+  var availTop = mastBottom + 12 * RS;
+  var availBottom = H - 14 * RS - couponReserve;
+  var availH = availBottom - availTop;
+  if (availH < 50 * RS) availH = 50 * RS;
+  var left = [], leftIdx = [], right = [], rightIdx = [];
+  var leftTilts = [], rightTilts = [];
+  for (var i = 0; i < blocks.length; i++) {
+    var tilt = tilts ? tilts[i] : 0;
+    if (i % 2 === 0) { left.push(blocks[i]); leftIdx.push(blockIndices[i]); leftTilts.push(tilt); }
+    else { right.push(blocks[i]); rightIdx.push(blockIndices[i]); rightTilts.push(tilt); }
+  }
+  function measureCol(arr, sc) {
+    var sum = 0;
+    var list = [];
+    for (var j = 0; j < arr.length; j++) {
+      var m = measureBlock(arr[j].block, sc, maxW, false);
+      list.push(m);
+      sum += m.h;
+    }
+    return { list: list, sum: sum };
+  }
+  var scale = 1.0;
+  var minGap = 7 * RS;
+  var mL = measureCol(left, scale);
+  var mR = measureCol(right, scale);
+  while (scale > 0.45) {
+    var reqL = mL.sum + Math.max(0, left.length - 1) * minGap;
+    var reqR = mR.sum + Math.max(0, right.length - 1) * minGap;
+    if (reqL <= availH && reqR <= availH) break;
+    scale -= 0.02;
+    mL = measureCol(left, scale);
+    mR = measureCol(right, scale);
+  }
+  function drawCol(arr, idxArr, tiltArr, meas, isLeft) {
+    var n = arr.length;
+    if (n === 0) return;
+    var gap = 0;
+    if (n > 1) {
+      gap = (availH - meas.sum) / (n - 1);
+      if (gap < minGap) gap = minGap;
+    }
+    var used = meas.sum + Math.max(0, n - 1) * gap;
+    var y = availTop + Math.max(0, (availH - used) / 2);
+    var x = isLeft ? margin : W - margin;
+    var align = isLeft ? 'left' : 'right';
+    for (var j = 0; j < n; j++) {
+      drawBlock(arr[j], idxArr[j], x, y, align, maxW, scale, palette, false, tiltArr[j]);
+      y += meas.list[j].h + gap;
+    }
+  }
+  drawCol(left, leftIdx, leftTilts, mL, true);
+  drawCol(right, rightIdx, rightTilts, mR, false);
+  if (coupons.length) {
+    drawCoupon(coupons[0], couponIndices[0], W, H, H - 14 * RS - couponReserve + 24 * RS, palette, false, tilts && tilts.length ? tilts[tilts.length - 1] : 0);
+  }
+}
+
+/* ============ Effects ============ */
+function drawFilmGrain(W, H) {
+  if (!filmGrainPatternCache) {
+    var gc = document.createElement('canvas');
+    gc.width = 128; gc.height = 128;
+    var gctx = gc.getContext('2d');
+    var img = gctx.createImageData(128, 128);
+    for (var i = 0; i < img.data.length; i += 4) {
+      var v = Math.random() * 255;
+      img.data[i] = v;
+      img.data[i+1] = v;
+      img.data[i+2] = v;
+      img.data[i+3] = 110; // было 60 — усилил почти вдвое
+    }
+    gctx.putImageData(img, 0, 0);
+    filmGrainPatternCache = gc;
+  }
+  ctx.save();
+  ctx.globalAlpha = 0.85; // было 0.35 — усилил в 2.4 раза
+  var pat = ctx.createPattern(filmGrainPatternCache, 'repeat');
+  ctx.fillStyle = pat;
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+}
+
+function drawExclusiveStamp(W, H, palette) {
+  ctx.save();
+  var x = W - 80 * RS;
+  var y = 80 * RS;
+  ctx.translate(x, y);
+  ctx.rotate(-15 * Math.PI / 180);
+  ctx.font = 'bold ' + (18 * RS) + 'px Arial, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = palette.bg;
+  ctx.strokeStyle = palette.text;
+  ctx.lineWidth = 4 * RS;
+  ctx.fillRect(-70 * RS, -18 * RS, 140 * RS, 36 * RS);
+  ctx.strokeRect(-70 * RS, -18 * RS, 140 * RS, 36 * RS);
+  ctx.fillStyle = palette.text;
+  ctx.fillText('ЭКСКЛЮЗИВ', 0, 0);
+  ctx.restore();
+}
+
+function drawWatermark(W, H) {
+  var wm = watermarkInput.value.trim();
+  if (!wm) return;
+  ctx.save();
+  ctx.font = 'bold ' + (18 * RS) + 'px Arial, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'top';
+  ctx.globalAlpha = 0.55;
+  ctx.fillStyle = '#ffffff';
+  ctx.strokeStyle = 'rgba(0,0,0,0.6)';
+  ctx.lineWidth = 3 * RS;
+  ctx.strokeText(wm, 16 * RS, 16 * RS);
+  ctx.fillText(wm, 16 * RS, 16 * RS);
+  ctx.restore();
+}
+
+/* ============ Draw main ============ */
+function drawPlaceholder(W, H, msg) {
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold ' + (42 * RS) + 'px Arial, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  var lines = msg.split('\n');
+  var startY = H / 2 - (lines.length - 1) * 28 * RS;
+  for (var i = 0; i < lines.length; i++) ctx.fillText(lines[i], W / 2, startY + i * 56 * RS);
+}
+
+function drawMeme(index, renderScale) {
+  RS = renderScale || 1;
+  var sizes = FORMATS[state.formatMode] || FORMATS['3:4'];
+  canvas.width = sizes[0] * RS;
+  canvas.height = sizes[1] * RS;
+  var W = canvas.width, H = canvas.height;
+  hitBoxes = [];
+  ctx.clearRect(0, 0, W, H);
+  if (state.currentImage) drawImageCoverWithCrop(W, H);
+  else {
+    var grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, '#5b6b73');
+    grad.addColorStop(1, '#2b2e33');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(255,255,255,0.45)';
+    ctx.font = 'bold ' + (38 * RS) + 'px Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('📷 Нажми на кнопку 📷 сверху, чтобы выбрать фото', W / 2, H / 2);
+  }
+  if (state.memes.length === 0) {
+    var msg = state.activePool.length === 0 ? 'Выбери хотя бы одну рубрику' : 'Недостаточно рубрик для сборки мема';
+    drawPlaceholder(W, H, msg);
+    showStatus('⚠ ' + msg);
+    return;
+  }
+  state.currentIndex = Math.max(0, Math.min(state.memes.length - 1, index));
+  var meme = state.memes[state.currentIndex];
+  if (!meme) return;
+  var palette = PALETTES[meme.paletteIndex];
+  if (meme.customColors) palette = { text: meme.customColors.text, bg: meme.customColors.bg, name: 'своя' };
+  var layoutIndex = meme.layoutIndex || 0;
+  numInput.value = state.currentIndex + 1;
+  showStatus(defaultStatusText());
+  var mastBottom = drawMasthead(W, H, palette);
+  var coupons = [], couponIndices = [];
+  var regular = [], regularIndices = [];
+  for (var i = 0; i < meme.blocks.length; i++) {
+    if (isCouponBlock(meme.blocks[i].block)) { coupons.push(meme.blocks[i]); couponIndices.push(i); }
+    else { regular.push(meme.blocks[i]); regularIndices.push(i); }
+  }
+  var tilts = null;
+  if (state.options.tilt) {
+    tilts = [];
+    for (var t = 0; t < regular.length; t++) {
+      var s = (t * 17 + state.currentIndex * 3) % 5 - 2;
+      tilts.push(s * 0.7);
+    }
+  }
+  if (isVerticalFormat(state.formatMode)) {
+    layoutVerticalEven(regular, regularIndices, coupons, couponIndices, W, H, mastBottom, palette, layoutIndex, tilts);
+  } else {
+    layoutHorizontalEven(regular, regularIndices, coupons, couponIndices, W, H, mastBottom, palette, layoutIndex, tilts);
+  }
+  if (state.options.filmGrain) drawFilmGrain(W, H);
+  if (state.options.exclusiveStamp) drawExclusiveStamp(W, H, palette);
+  drawWatermark(W, H);
+}
+
+function requestDrawMeme() {
+  if (drawRaf === null) {
+    drawRaf = requestAnimationFrame(function() {
+      drawRaf = null;
+      drawMeme(state.currentIndex);
+      scheduleSave();
+    });
+  }
+}
+
+/* ============ Hit detection ============ */
+function findHitBox(x, y) {
+  for (var i = hitBoxes.length - 1; i >= 0; i--) {
+    var hb = hitBoxes[i];
+    if (x >= hb.x && x <= hb.x + hb.w && y >= hb.y && y <= hb.y + hb.h) return hb;
+  }
+  return null;
+}
+
+/* ============ Text editing ============ */
+function saveEdit() {
+  if (!editingState) return;
+  var ta = editingState.textarea;
+  var newText = ta ? ta.value : '';
+  if (ta && ta.parentNode) ta.parentNode.removeChild(ta);
+  var blockRef = editingState.block;
+  var newBlock = blockRef.slice();
+  if (editingState.partIdx === 0) newBlock[0] = newText;
+  else if (editingState.partIdx === 1) newBlock[1] = newText;
+  else if (editingState.partIdx === 2) newBlock[2] = newText;
+  newBlock._lines = null;
+  newBlock._stem = null;
+  cacheBlock(newBlock);
+  state.memes[state.currentIndex].blocks[editingState.blockIdx].block = newBlock;
+  editingState = null;
+  lastEditEndTime = Date.now();
+  drawMeme(state.currentIndex);
+  showStatus('✓ Текст обновлён');
+  scheduleSave();
+}
+
+function cancelEdit() {
+  if (!editingState) return;
+  var ta = editingState.textarea;
+  if (ta && ta.parentNode) ta.parentNode.removeChild(ta);
+  editingState = null;
+  lastEditEndTime = Date.now();
+  showStatus('✎ Отменено');
+}
+
+function startEdit(hit) {
+  if (editingState) saveEdit();
+  var meme = state.memes[state.currentIndex];
+  if (!meme) return;
+  var blockObj = meme.blocks[hit.blockIdx];
+  if (!blockObj) return;
+  var block = blockObj.block;
+  var currentText = '';
+  if (hit.partIdx === 0) currentText = block[0] || '';
+  else if (hit.partIdx === 1) currentText = block[1] || '';
+  else if (hit.partIdx === 2) currentText = block[2] || '';
+  var rect = canvas.getBoundingClientRect();
+  var frameRect = canvasFrame.getBoundingClientRect();
+  var displayScaleX = rect.width / canvas.width;
+  var displayScaleY = rect.height / canvas.height;
+  var cssX = rect.left - frameRect.left + canvasFrame.scrollLeft + hit.x * displayScaleX;
+  var cssY = rect.top - frameRect.top + canvasFrame.scrollTop + hit.y * displayScaleY;
+  var cssW = hit.w * displayScaleX;
+  var cssH = hit.h * displayScaleY;
+  var ta = document.createElement('textarea');
+  ta.className = 'text-editor';
+  ta.value = currentText;
+  ta.style.left = Math.round(cssX) + 'px';
+  ta.style.top = Math.round(cssY) + 'px';
+  ta.style.width = Math.max(Math.round(cssW) + 80, 240) + 'px';
+  ta.style.height = Math.max(Math.round(cssH) + 20, 48) + 'px';
+  ta.style.fontSize = Math.max(14, Math.round(hit.size * displayScaleY)) + 'px';
+  ta.addEventListener('click', function(e) { e.stopPropagation(); });
+  ta.addEventListener('mousedown', function(e) { e.stopPropagation(); });
+  canvasFrame.appendChild(ta);
+  ta.focus();
+  ta.select();
+  editingState = { block: block, blockIdx: hit.blockIdx, partIdx: hit.partIdx, textarea: ta };
+  ta.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') { e.preventDefault(); cancelEdit(); }
+    else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); saveEdit(); }
+  });
+  ta.addEventListener('blur', function() {
+    if (editingState && editingState.textarea === ta) saveEdit();
+  });
+  showStatus('✏️ Правка — Ctrl+Enter сохранить, Esc отмена');
+}
+
+/* ============ Block menu ============ */
+function showBlockMenu(hit, clientX, clientY) {
+  hideBlockMenu();
+  currentHit = hit;
+  blockMenuEl = document.createElement('div');
+  blockMenuEl.className = 'block-menu';
+  blockMenuEl.innerHTML =
+    '<button data-act="edit">✏ Редактировать</button>' +
+    '<button data-act="replace">🔀 Заменить на другой</button>' +
+    '<button data-act="delete" class="danger">✕ Удалить</button>';
+  var menuW = 200, menuH = 130;
+  var left = Math.min(clientX, window.innerWidth - menuW - 10);
+  var top = Math.min(clientY, window.innerHeight - menuH - 10);
+  if (left < 10) left = 10;
+  if (top < 10) top = 10;
+  blockMenuEl.style.position = 'fixed';
+  blockMenuEl.style.left = left + 'px';
+  blockMenuEl.style.top = top + 'px';
+  blockMenuEl.style.zIndex = '1000';
+  document.body.appendChild(blockMenuEl);
+  blockMenuEl.addEventListener('click', function(e) {
+    e.stopPropagation();
+    var btn = e.target.closest('button');
+    if (!btn) return;
+    var act = btn.dataset.act;
+    var h = currentHit;
+    hideBlockMenu();
+    if (act === 'edit') startEdit(h);
+    else if (act === 'replace') replaceBlock(h.blockIdx);
+    else if (act === 'delete') deleteBlock(h.blockIdx);
+  });
+  setTimeout(function() {
+    document.addEventListener('click', onDocClickForMenu, true);
+  }, 20);
+}
+function onDocClickForMenu(e) {
+  if (!blockMenuEl) return;
+  if (blockMenuEl.contains(e.target)) return;
+  hideBlockMenu();
+  e.stopPropagation();
+  e.preventDefault();
+}
+function hideBlockMenu() {
+  if (blockMenuEl && blockMenuEl.parentNode) blockMenuEl.parentNode.removeChild(blockMenuEl);
+  blockMenuEl = null;
+  currentHit = null;
+  document.removeEventListener('click', onDocClickForMenu, true);
+}
+
+/* ============ Block ops ============ */
+function replaceBlock(blockIdx) {
+  var meme = state.memes[state.currentIndex];
+  if (!meme) return;
+  var current = meme.blocks[blockIdx];
+  if (!current) return;
+  pushHistory();
+  var currentCat = current.catId;
+  var otherKeys = {};
+  var otherLines = {};
+  var otherStems = {};
+  for (var i = 0; i < meme.blocks.length; i++) {
+    if (i === blockIdx) continue;
+    otherKeys[meme.blocks[i].key] = true;
+    var lines = meme.blocks[i].block._lines || getBlockLines(meme.blocks[i].block);
+    for (var l = 0; l < lines.length; l++) otherLines[lines[l]] = true;
+    var stem = meme.blocks[i].block._stem || '';
+    if (stem) otherStems[stem] = true;
+  }
+  function filterPool(pool, allowDup) {
+    return pool.filter(function(p) {
+      if (p.key === current.key) return false;
+      if (otherKeys[p.key]) return false;
+      if (!allowDup) {
+        var lines = p.block._lines || getBlockLines(p.block);
+        for (var i = 0; i < lines.length; i++) if (otherLines[lines[i]]) return false;
+        var stem = p.block._stem || '';
+        if (stem && otherStems[stem]) return false;
+      }
+      return true;
+    });
+  }
+  var candidates = filterPool(state.activePool.filter(function(p) { return p.catId === currentCat; }), false);
+  if (candidates.length < 3) candidates = filterPool(state.activePool, false);
+  if (candidates.length < 2) candidates = filterPool(state.activePool, true);
+  if (candidates.length === 0) { showStatus('✗ Не нашёл подходящей замены'); return; }
+  var picked = candidates[Math.floor(Math.random() * candidates.length)];
+  var newBlock = { key: picked.key, catId: picked.catId, catName: picked.catName, block: cloneBlock(picked.block) };
+  if (current.pos) newBlock.pos = current.pos; // сохраняем позицию
+  meme.blocks[blockIdx] = newBlock;
+  cacheBlock(meme.blocks[blockIdx].block);
+  drawMeme(state.currentIndex);
+  showStatus('✓ Блок заменён');
+  scheduleSave();
+}
+
+function deleteBlock(blockIdx) {
+  var meme = state.memes[state.currentIndex];
+  if (!meme) return;
+  if (meme.blocks.length <= 1) { showStatus('⚠ Нельзя удалить последний блок'); return; }
+  pushHistory();
+  meme.blocks.splice(blockIdx, 1);
+  drawMeme(state.currentIndex);
+  showStatus('✓ Блок удалён');
+  scheduleSave();
+}
+
+/* ============ Favorites ============ */
+function toggleFavorite() {
+  var meme = state.memes[state.currentIndex];
+  if (!meme) return;
+  var sig = makeContentSig(meme.blocks);
+  var idx = -1;
+  for (var i = 0; i < state.favorites.length; i++) {
+    if (state.favorites[i].sig === sig && state.favorites[i].paletteIndex === meme.paletteIndex) { idx = i; break; }
+  }
+  if (idx >= 0) {
+    state.favorites.splice(idx, 1);
+    showStatus('☆ Убрано из избранного');
+  } else {
+    state.favorites.push({
+      sig: sig, paletteIndex: meme.paletteIndex, layoutIndex: meme.layoutIndex,
+      snapshot: serializeMeme(meme)
+    });
+    if (state.favorites.length > 50) state.favorites.shift();
+    showStatus('⭐ В избранном');
+  }
+  renderFavoritesUI();
+  scheduleSave();
+}
+
+function renderFavoritesUI() {
+  favoritesList.innerHTML = '';
+  if (state.favorites.length === 0) {
+    favoritesList.innerHTML = '<div class="fav-empty">Нет избранных мемов</div>';
+    return;
+  }
+  for (var i = 0; i < state.favorites.length; i++) {
+    (function(fav, idx) {
+      var item = document.createElement('div');
+      item.className = 'fav-item';
+      var title = document.createElement('span');
+      title.className = 'fav-title';
+      var firstKey = fav.snapshot.keys && fav.snapshot.keys[0];
+      var firstBlock = firstKey ? blockFromKey(firstKey) : null;
+      title.textContent = (firstBlock ? firstBlock.block[0] : 'мем') + ' (' + (fav.snapshot.keys ? fav.snapshot.keys.length : 0) + ')';
+      var actions = document.createElement('div');
+      actions.className = 'fav-actions';
+      var loadBtn = document.createElement('button');
+      loadBtn.textContent = '▶';
+      loadBtn.title = 'Загрузить';
+      loadBtn.addEventListener('click', function(e) { e.stopPropagation(); loadFavorite(idx); });
+      var delBtn = document.createElement('button');
+      delBtn.textContent = '✕';
+      delBtn.title = 'Удалить';
+      delBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        state.favorites.splice(idx, 1);
+        renderFavoritesUI();
+        scheduleSave();
+      });
+      actions.appendChild(loadBtn);
+      actions.appendChild(delBtn);
+      item.appendChild(title);
+      item.appendChild(actions);
+      item.addEventListener('click', function() { loadFavorite(idx); });
+      favoritesList.appendChild(item);
+    })(state.favorites[i], i);
+  }
+}
+
+function loadFavorite(idx) {
+  var fav = state.favorites[idx];
+  if (!fav) return;
+  var meme = state.memes[state.currentIndex];
+  if (!meme) return;
+  pushHistory();
+  applyMemeState(meme, fav.snapshot);
+  drawMeme(state.currentIndex);
+  showStatus('✓ Мем загружен из избранного');
+  scheduleSave();
+}
+
+function searchCatBlocksText(cat, term) {
+  var nl = normLine(term);
+  if (!nl) return true;
+  for (var qi = 0; qi < cat.blocks.length; qi++) {
+    var bl = getBlockLines(cat.blocks[qi]);
+    for (var qj = 0; qj < bl.length; qj++) if (bl[qj].indexOf(nl) !== -1) return true;
+  }
+  return false;
+}
+
+/* ============ UI render ============ */
+function renderRubricsUI() {
+  rubricsGrid.innerHTML = '';
+  var searchTerm = rubricSearch.value.trim().toLowerCase();
+  for (var i = 0; i < CATEGORIES.length; i++) {
+    (function(cat) {
+      var nameHit = searchTerm ? cat.name.toLowerCase().indexOf(searchTerm) !== -1 : true;
+      var blockHit = searchTerm ? searchCatBlocksText(cat, searchTerm) : true;
+      if (searchTerm && !nameHit && !blockHit) return;
+      var label = document.createElement('label');
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = !!state.activeCategories[cat.id];
+      var span = document.createElement('span');
+      span.textContent = cat.name;
+      var count = document.createElement('span');
+      count.className = 'cat-count';
+      count.textContent = cat.blocks.length;
+      var active = categoryMatchesActivity(cat);
+      if (!active) { label.className = 'inactive'; cb.disabled = true; }
+      else if (cb.checked) label.className = 'active';
+      cb.addEventListener('change', function() {
+        if (cb.checked) { state.activeCategories[cat.id] = true; label.className = 'active'; }
+        else { delete state.activeCategories[cat.id]; label.className = ''; }
+        safeRebuild();
+        scheduleSave();
+      });
+      label.appendChild(cb);
+      label.appendChild(span);
+      label.appendChild(count);
+      rubricsGrid.appendChild(label);
+    })(CATEGORIES[i]);
+  }
+  insertRubricSelect.innerHTML = '';
+  for (var i2 = 0; i2 < CATEGORIES.length; i2++) {
+    var cat2 = CATEGORIES[i2];
+    if (!categoryMatchesActivity(cat2)) continue;
+    if (!state.activeCategories[cat2.id]) continue;
+    var group = document.createElement('optgroup');
+    group.label = cat2.name;
+    for (var j = 0; j < cat2.blocks.length; j++) {
+      var b = cat2.blocks[j];
+      var opt = document.createElement('option');
+      opt.value = cat2.id + '_' + j;
+      opt.textContent = b[0] + (b[1] ? ' — ' + b[1].replace(/\n/g, ' ') : '');
+      group.appendChild(opt);
+    }
+    insertRubricSelect.appendChild(group);
+  }
+  if (state.customBlocks.length > 0) {
+    var customGroup = document.createElement('optgroup');
+    customGroup.label = 'Мои блоки';
+    for (var ci = 0; ci < state.customBlocks.length; ci++) {
+      var cb2 = state.customBlocks[ci];
+      var opt2 = document.createElement('option');
+      opt2.value = cb2.key;
+      opt2.textContent = (cb2.block[0] || '') + (cb2.block[1] ? ' — ' + cb2.block[1] : '');
+      customGroup.appendChild(opt2);
+    }
+    insertRubricSelect.appendChild(customGroup);
+  }
+}
+
+function renderEffectsUI() {
+  effectsGrid.innerHTML = '';
+  var effects = [
+    { id: 'filmGrain', name: '🎞 Зерно плёнки' },
+    { id: 'tilt', name: '📐 Наклон' },
+    { id: 'exclusiveStamp', name: '🔥 Штамп' }
+  ];
+  for (var i = 0; i < effects.length; i++) {
+    (function(ef) {
+      var label = document.createElement('label');
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = !!state.options[ef.id];
+      if (cb.checked) label.className = 'checked';
+      var span = document.createElement('span');
+      span.textContent = ef.name;
+      cb.addEventListener('change', function() {
+        state.options[ef.id] = cb.checked;
+        if (cb.checked) label.className = 'checked';
+        else label.className = '';
+        drawMeme(state.currentIndex);
+        scheduleSave();
+      });
+      label.appendChild(cb);
+      label.appendChild(span);
+      effectsGrid.appendChild(label);
+    })(effects[i]);
+  }
+}
+
+function findBlockByKey(key) {
+  var idx = key.indexOf('_');
+  if (idx === -1) return null;
+  var catId = key.substring(0, idx);
+  if (catId === 'custom') {
+    for (var i = 0; i < state.customBlocks.length; i++) {
+      if (state.customBlocks[i].key === key) {
+        return { catId: 'custom', catName: 'Мои', key: key, block: state.customBlocks[i].block };
+      }
+    }
+    return null;
+  }
+  for (var ci = 0; ci < CATEGORIES.length; ci++) {
+    var cat = CATEGORIES[ci];
+    if (cat.id !== catId) continue;
+    var blockIdx = parseInt(key.substring(idx + 1), 10);
+    if (isNaN(blockIdx)) continue;
+    if (cat.blocks[blockIdx]) {
+      return { catId: cat.id, catName: cat.name, key: key, block: cat.blocks[blockIdx] };
+    }
+  }
+  return null;
+}
+
+function safeRebuild() {
+  rebuildPool();
+  buildMemes();
+  state.currentIndex = 0;
+  drawMeme(0);
+  scheduleSave();
+}
+
+function updateCropBar() {
+  if (state.currentImage) cropBar.classList.add('visible');
+  else cropBar.classList.remove('visible');
+}
+
+function exitCustomMode() {
+  if (state.customMemeMode) {
+    state.customMemeMode = false;
+    customMemePanel.classList.remove('visible');
+    customMemeBtn.classList.remove('active');
+  }
+}
+
+/* ============ Handlers ============ */
+document.getElementById('prevBtn').addEventListener('click', function() {
+  exitCustomMode();
+  if (state.memes.length === 0) return;
+  drawMeme((state.currentIndex - 1 + state.memes.length) % state.memes.length);
+  scheduleSave();
+});
+document.getElementById('nextBtn').addEventListener('click', function() {
+  exitCustomMode();
+  if (state.memes.length === 0) return;
+  drawMeme((state.currentIndex + 1) % state.memes.length);
+  scheduleSave();
+});
+document.getElementById('randBtn').addEventListener('click', function() {
+  exitCustomMode();
+  if (state.memes.length === 0) { showStatus('⚠ Нет мемов — выбери хотя бы одну рубрику'); return; }
+  if (state.memes.length === 1) { drawMeme(0); return; }
+  var next;
+  var minDist = Math.min(10, Math.floor(state.memes.length / 2));
+  var safety = 0;
+  do {
+    next = Math.floor(Math.random() * state.memes.length);
+    safety++;
+  } while (Math.abs(next - state.currentIndex) < minDist && safety < 50);
+  drawMeme(next);
+  scheduleSave();
+});
+document.getElementById('recolorBtn').addEventListener('click', function() {
+  if (!state.memes[state.currentIndex]) return;
+  pushHistory();
+  state.memes[state.currentIndex].paletteIndex = (state.memes[state.currentIndex].paletteIndex + 1) % PALETTES.length;
+  state.memes[state.currentIndex].customColors = null;
+  drawMeme(state.currentIndex);
+  scheduleSave();
+});
+document.getElementById('newTextBtn').addEventListener('click', function() {
+  exitCustomMode();
+  if (!state.memes[state.currentIndex]) return;
+  pushHistory();
+  var meme = state.memes[state.currentIndex];
+  var wantCount = meme.blocks.length;
+  var forbiddenKeys = {};
+  var forbiddenLines = {};
+  var usedSigs = {};
+  var usedContentSigs = {};
+  for (var i = 0; i < state.memes.length; i++) {
+    if (i === state.currentIndex) continue;
+    usedSigs[makeKeySig(state.memes[i].blocks)] = true;
+    usedContentSigs[makeContentSig(state.memes[i].blocks)] = true;
+    if (Math.abs(i - state.currentIndex) <= COOLDOWN) {
+      for (var b = 0; b < state.memes[i].blocks.length; b++) {
+        forbiddenKeys[state.memes[i].blocks[b].key] = true;
+        var lines = state.memes[i].blocks[b].block._lines || getBlockLines(state.memes[i].blocks[b].block);
+        for (var l = 0; l < lines.length; l++) forbiddenLines[lines[l]] = true;
+      }
+    }
+  }
+  var chosen = null;
+  for (var tries = 0; tries < 20 && !chosen; tries++) {
+    chosen = pickCombination(wantCount, state.currentIndex, 0, usedSigs, usedContentSigs, forbiddenKeys, forbiddenLines);
+  }
+  if (!chosen) {
+    chosen = pickFallback(wantCount, usedSigs, usedContentSigs);
+    if (!chosen) { showStatus('✗ Не удалось подобрать'); return; }
+  }
+  var newBlocks = [];
+  for (var bi = 0; bi < chosen.length; bi++) {
+    newBlocks.push({
+      key: chosen[bi].key, catId: chosen[bi].catId,
+      catName: chosen[bi].catName, block: cloneBlock(chosen[bi].block)
+    });
+  }
+  meme.blocks = newBlocks;
+  drawMeme(state.currentIndex);
+  showStatus('✓ Текст обновлён');
+  scheduleSave();
+});
+document.getElementById('newLayoutBtn').addEventListener('click', function() {
+  if (!state.memes[state.currentIndex]) return;
+  pushHistory();
+  state.memes[state.currentIndex].layoutIndex = ((state.memes[state.currentIndex].layoutIndex || 0) + 1) % 6;
+  drawMeme(state.currentIndex);
+  scheduleSave();
+});
+document.getElementById('shuffleAllBtn').addEventListener('click', function() {
+  exitCustomMode();
+  safeRebuild();
+  showStatus('✓ Все мемы пересобраны');
+});
+document.getElementById('undoBtn').addEventListener('click', undo);
+document.getElementById('redoBtn').addEventListener('click', redo);
+
+activitySelect.addEventListener('change', function() {
+  exitCustomMode();
+  state.activityMode = activitySelect.value;
+  renderRubricsUI();
+  safeRebuild();
+  showStatus('Тема: ' + ACTIVITY_MODES[state.activityMode].name);
+});
+numInput.addEventListener('change', function() {
+  if (state.memes.length === 0) return;
+  var v = parseInt(numInput.value, 10);
+  if (isNaN(v)) v = 1;
+  drawMeme(v - 1);
+  scheduleSave();
+});
+formatSelect.addEventListener('change', function() {
+  state.formatMode = formatSelect.value;
+  drawMeme(state.currentIndex);
+  scheduleSave();
+});
+mastheadSelect.addEventListener('change', function() {
+  state.mastheadText = mastheadSelect.value;
+  drawMeme(state.currentIndex);
+  scheduleSave();
+});
+
+document.getElementById('zoomSlider').addEventListener('input', function() {
+  state.imgZoom = parseInt(this.value, 10) / 100;
+  document.getElementById('zoomValue').textContent = this.value + '%';
+  requestDrawMeme();
+});
+document.getElementById('panXSlider').addEventListener('input', function() {
+  state.imgPanX = parseInt(this.value, 10);
+  document.getElementById('panXValue').textContent = this.value;
+  requestDrawMeme();
+});
+document.getElementById('panYSlider').addEventListener('input', function() {
+  state.imgPanY = parseInt(this.value, 10);
+  document.getElementById('panYValue').textContent = this.value;
+  requestDrawMeme();
+});
+document.getElementById('resetCropBtn').addEventListener('click', function() {
+  state.imgZoom = 1; state.imgPanX = 0; state.imgPanY = 0;
+  document.getElementById('zoomSlider').value = 100;
+  document.getElementById('zoomValue').textContent = '100%';
+  document.getElementById('panXSlider').value = 0;
+  document.getElementById('panXValue').textContent = '0';
+  document.getElementById('panYSlider').value = 0;
+  document.getElementById('panYValue').textContent = '0';
+  drawMeme(state.currentIndex);
+  scheduleSave();
+});
+
+document.getElementById('insertBtn').addEventListener('click', function() {
+  if (state.memes.length === 0) { showStatus('⚠ Сначала добавь рубрики'); return; }
+  var key = insertRubricSelect.value;
+  var found = findBlockByKey(key);
+  if (!found) return;
+  var meme = state.memes[state.currentIndex];
+  if (!meme) return;
+  var newLines = found.block._lines || getBlockLines(found.block);
+  var existing = {};
+  for (var i = 0; i < meme.blocks.length; i++) {
+    var lines = meme.blocks[i].block._lines || getBlockLines(meme.blocks[i].block);
+    for (var l = 0; l < lines.length; l++) existing[lines[l]] = true;
+  }
+  for (var ln = 0; ln < newLines.length; ln++) {
+    if (existing[newLines[ln]]) { showStatus('Уже есть: ' + newLines[ln]); return; }
+  }
+  var exists = false;
+  for (var b = 0; b < meme.blocks.length; b++) {
+    if (meme.blocks[b].key === found.key) { exists = true; break; }
+  }
+  if (exists) { showStatus('Уже в меме'); return; }
+  pushHistory();
+  var newBlock = { key: found.key, catId: found.catId, catName: found.catName, block: cloneBlock(found.block) };
+  if (meme.blocks.length >= 6) meme.blocks[meme.blocks.length - 1] = newBlock;
+  else meme.blocks.push(newBlock);
+  recomputeLastUsed();
+  drawMeme(state.currentIndex);
+  showStatus('✓ Добавлено: ' + found.block[0]);
+  scheduleSave();
+});
+
+document.getElementById('resetRubricsBtn').addEventListener('click', function() {
+  for (var i = 0; i < CATEGORIES.length; i++) state.activeCategories[CATEGORIES[i].id] = true;
+  renderRubricsUI();
+  safeRebuild();
+  scheduleSave();
+});
+
+rubricSearch.addEventListener('input', function() { renderRubricsUI(); });
+
+document.getElementById('addCustomBtn').addEventListener('click', function() {
+  var title = customTitle.value.trim();
+  var sub = customSub.value.trim();
+  if (!title) { showStatus('⚠ Введи заголовок'); return; }
+  var blockArr = [title, sub];
+  cacheBlock(blockArr);
+  var key = 'custom_' + Date.now() + '_' + Math.random().toString(36).slice(2, 9);
+  state.customBlocks.push({ key: key, block: blockArr });
+  var meme = state.memes[state.currentIndex];
+  if (meme) {
+    pushHistory();
+    var newBlock = { key: key, catId: 'custom', catName: 'Мои', block: cloneBlock(blockArr) };
+    if (meme.blocks.length >= 6) meme.blocks[meme.blocks.length - 1] = newBlock;
+    else meme.blocks.push(newBlock);
+  }
+  customTitle.value = '';
+  customSub.value = '';
+  rebuildPool();
+  renderRubricsUI();
+  drawMeme(state.currentIndex);
+  showStatus('✓ Свой блок добавлен');
+  scheduleSave();
+});
+
+watermarkInput.addEventListener('input', function() { requestDrawMeme(); });
+
+document.getElementById('applyColorsBtn').addEventListener('click', function() {
+  if (!state.memes[state.currentIndex]) return;
+  pushHistory();
+  state.memes[state.currentIndex].customColors = { text: customTextColor.value, bg: customBgColor.value };
+  drawMeme(state.currentIndex);
+  showStatus('✓ Свои цвета применены');
+  scheduleSave();
+});
+document.getElementById('resetColorsBtn').addEventListener('click', function() {
+  if (!state.memes[state.currentIndex]) return;
+  pushHistory();
+  state.memes[state.currentIndex].customColors = null;
+  customTextColor.value = '#ff6b35';
+  customBgColor.value = '#000000';
+  drawMeme(state.currentIndex);
+  showStatus('✓ Цвета сброшены');
+  scheduleSave();
+});
+
+fontScaleSlider.addEventListener('input', function() {
+  state.fontScale = parseInt(this.value, 10) / 100;
+  fontScaleValue.textContent = this.value + '%';
+  requestDrawMeme();
+});
+
+document.getElementById('favBtn').addEventListener('click', toggleFavorite);
+
+/* ============ Custom meme button ============ */
+customMemeBtn.addEventListener('click', function() {
+  var meme = state.memes[state.currentIndex];
+  if (!meme) { showStatus('⚠ Нет мема'); return; }
+  if (!state.customMemeMode) {
+    if (meme.blocks.length > 0) pushHistory();
+    meme.blocks = [];
+    state.customMemeMode = true;
+    customMemePanel.classList.add('visible');
+    customMemeBtn.classList.add('active');
+    drawMeme(state.currentIndex);
+    showStatus('✏️ Введи текст и жми «Добавить»');
+    cmTitle.focus();
+  } else {
+    exitCustomMode();
+    scheduleSave();
+  }
+});
+
+document.getElementById('cmAddBtn').addEventListener('click', function() {
+  var meme = state.memes[state.currentIndex];
+  if (!meme) return;
+  var title = cmTitle.value.trim();
+  var sub = cmSub.value.trim();
+  if (!title) { showStatus('⚠ Введи заголовок'); cmTitle.focus(); return; }
+  pushHistory();
+  var blockArr = [title, sub];
+  cacheBlock(blockArr);
+  meme.blocks.push({
+    key: 'custom_' + Date.now() + '_' + Math.random().toString(36).slice(2),
+    catId: 'custom', catName: 'Мои', block: blockArr
+  });
+  cmTitle.value = '';
+  cmSub.value = '';
+  drawMeme(state.currentIndex);
+  showStatus('✓ Блок добавлен');
+  cmTitle.focus();
+});
+
+document.getElementById('cmDoneBtn').addEventListener('click', function() {
+  exitCustomMode();
+  scheduleSave();
+  showStatus('✓ Готово');
+});
+
+/* ============ Fullscreen ============ */
+document.getElementById('fullscreenBtn').addEventListener('click', function() {
+  if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+    var el = canvasFrame;
+    if (el.requestFullscreen) el.requestFullscreen();
+    else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+    else if (el.mozRequestFullScreen) el.mozRequestFullScreen();
+  } else {
+    if (document.exitFullscreen) document.exitFullscreen();
+    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+  }
+});
+
+/* ============ Canvas upload button ============ */
+document.getElementById('canvasUploadBtn').addEventListener('click', function() {
+  fileInput.click();
+});
+
+/* ============ Drag & Drop text on canvas ============ */
+canvas.addEventListener('pointerdown', function(e) {
+  if (editingState) return;
+  if (state.memes.length === 0) return;
+
+  var rect = canvas.getBoundingClientRect();
+  var x = (e.clientX - rect.left) * (canvas.width / rect.width);
+  var y = (e.clientY - rect.top) * (canvas.height / rect.height);
+  var hit = findHitBox(x, y);
+
+  if (!hit) {
+    // Пустая область
+    if (!state.currentImage) fileInput.click();
+    return;
+  }
+
+  var meme = state.memes[state.currentIndex];
+  var bw = meme.blocks[hit.blockIdx];
+  if (!bw) return;
+
+  // Определяем стартовую позицию блока
+  var startX, startY;
+  if (bw.pos) {
+    startX = bw.pos.x * canvas.width;
+    startY = bw.pos.y * canvas.height;
+  } else {
+    // Находим hit-box заголовка этого блока
+    var th = null;
+    for (var i = 0; i < hitBoxes.length; i++) {
+      if (hitBoxes[i].blockIdx === hit.blockIdx && hitBoxes[i].partIdx === 0) {
+        th = hitBoxes[i];
+        break;
+      }
+    }
+    startX = th ? th.x : hit.x;
+    startY = th ? th.y : hit.y;
+  }
+
+  dragState = {
+    hit: hit,
+    blockIdx: hit.blockIdx,
+    startPlateX: startX,
+    startPlateY: startY,
+    startClientX: e.clientX,
+    startClientY: e.clientY,
+    canvasRect: rect,
+    moved: false
+  };
+  canvas.classList.add('dragging');
+  e.preventDefault();
+});
+
+document.addEventListener('pointermove', function(e) {
+  if (!dragState) return;
+  var dx = e.clientX - dragState.startClientX;
+  var dy = e.clientY - dragState.startClientY;
+
+  if (!dragState.moved) {
+    if (Math.abs(dx) < 5 && Math.abs(dy) < 5) return;
+    dragState.moved = true;
+    pushHistory();
+  }
+
+  var scaleX = canvas.width / dragState.canvasRect.width;
+  var scaleY = canvas.height / dragState.canvasRect.height;
+
+  var nx = dragState.startPlateX + dx * scaleX;
+  var ny = dragState.startPlateY + dy * scaleY;
+  nx = Math.max(0, Math.min(canvas.width - 50, nx));
+  ny = Math.max(0, Math.min(canvas.height - 20, ny));
+
+  var meme = state.memes[state.currentIndex];
+  var bw = meme.blocks[dragState.blockIdx];
+  if (bw) {
+    bw.pos = { x: nx / canvas.width, y: ny / canvas.height };
+    drawMeme(state.currentIndex);
+  }
+});
+
+document.addEventListener('pointerup', function(e) {
+  if (!dragState) return;
+  var moved = dragState.moved;
+  var hit = dragState.hit;
+  dragState = null;
+  canvas.classList.remove('dragging');
+
+  if (moved) {
+    scheduleSave();
+    showStatus('✓ Перемещено');
+  } else {
+    showBlockMenu(hit, e.clientX, e.clientY);
+  }
+});
+
+/* ============ File upload ============ */
+function handleFile(file) {
+  if (!file || !file.type || file.type.indexOf('image/') !== 0) {
+    showStatus('⚠ Выбери файл изображения');
+    return;
+  }
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    var img = new Image();
+    img.onload = function() {
+      state.currentImage = img;
+      state.imgZoom = 1; state.imgPanX = 0; state.imgPanY = 0;
+      document.getElementById('zoomSlider').value = 100;
+      document.getElementById('zoomValue').textContent = '100%';
+      document.getElementById('panXSlider').value = 0;
+      document.getElementById('panXValue').textContent = '0';
+      document.getElementById('panYSlider').value = 0;
+      document.getElementById('panYValue').textContent = '0';
+      updateCropBar();
+      drawMeme(state.currentIndex);
+      showStatus('✓ Фото загружено');
+    };
+    img.onerror = function() { showStatus('⚠ Не удалось открыть файл'); };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+fileInput.addEventListener('change', function(e) {
+  if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+  fileInput.value = '';
+});
+
+window.addEventListener('dragover', function(e) { e.preventDefault(); });
+window.addEventListener('drop', function(e) {
+  e.preventDefault();
+  if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+});
+
+document.addEventListener('keydown', function(e) {
+  var tag = (e.target && e.target.tagName) || '';
+  if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+  if (e.key === 'ArrowLeft') { document.getElementById('prevBtn').click(); e.preventDefault(); }
+  else if (e.key === 'ArrowRight') { document.getElementById('nextBtn').click(); e.preventDefault(); }
+  else if (e.key === 'r' || e.key === 'R') { document.getElementById('randBtn').click(); e.preventDefault(); }
+  else if (e.key === 'f' || e.key === 'F') { document.getElementById('fullscreenBtn').click(); e.preventDefault(); }
+  else if (e.key === 'Escape') { hideBlockMenu(); exitCustomMode(); }
+  else if ((e.ctrlKey || e.metaKey) && e.key === 'z') { undo(); e.preventDefault(); }
+  else if ((e.ctrlKey || e.metaKey) && (e.key === 'y' || (e.shiftKey && e.key === 'Z'))) { redo(); e.preventDefault(); }
+});
+
+/* ============ Save ============ */
+function renderToCanvas(scale) {
+  var sizes = FORMATS[state.formatMode] || FORMATS['3:4'];
+  var w = sizes[0] * scale, h = sizes[1] * scale;
+  var off = document.createElement('canvas');
+  off.width = w; off.height = h;
+  var octx = off.getContext('2d');
+  var prevCanvas = canvas, prevCtx = ctx;
+  canvas = off; ctx = octx;
+  hitBoxes = [];
+  try {
+    drawMeme(state.currentIndex, scale);
+  } catch (e) {
+    canvas = prevCanvas; ctx = prevCtx;
+    throw e;
+  }
+  canvas = prevCanvas; ctx = prevCtx;
+  return off;
+}
+
+function makeBlob(type, scale, callback) {
+  var target = scale === 1 ? canvas : renderToCanvas(scale);
+  var quality = type === 'image/png' ? undefined : 0.92;
+  target.toBlob(function(blob) { if (blob) callback(blob); }, type, quality);
+}
+
+function showResult(blob) {
+  if (resultWrap._url) URL.revokeObjectURL(resultWrap._url);
+  resultWrap._url = URL.createObjectURL(blob);
+  resultImg.src = resultWrap._url;
+  resultWrap.style.display = 'flex';
+}
+
+function downloadBlob(blob, filename) {
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.rel = 'noopener';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function() {
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }, 3000);
+}
+
+document.getElementById('downloadBtn').addEventListener('click', function() {
+  var scale = opt2x.checked ? 2 : 1;
+  makeBlob('image/jpeg', scale, function(blob) {
+    showResult(blob);
+    downloadBlob(blob, 'shatun_meme_' + (state.currentIndex + 1) + '.jpg');
+    showStatus('✓ Скачано JPG' + (scale === 2 ? ' (2×)' : ''));
+  });
+});
+
+document.getElementById('downloadPngBtn').addEventListener('click', function() {
+  var scale = opt2x.checked ? 2 : 1;
+  makeBlob('image/png', scale, function(blob) {
+    showResult(blob);
+    downloadBlob(blob, 'shatun_meme_' + (state.currentIndex + 1) + '.png');
+    showStatus('✓ Скачано PNG' + (scale === 2 ? ' (2×)' : ''));
+  });
+});
+
+document.getElementById('shareBtn').addEventListener('click', function() {
+  var scale = 2;
+  makeBlob('image/png', scale, function(blob) {
+    var file = new File([blob], 'shatun_meme.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: 'Мем от ШАТУН', text: 'Зацени жёлтый мем!' }).then(function() {
+        showStatus('✓ Поделился');
+      }).catch(function(err) {
+        if (err.name !== 'AbortError') {
+          showStatus('⚠ Не удалось поделиться — скачал');
+          downloadBlob(blob, 'shatun_meme.png');
+        }
+      });
+    } else if (navigator.share) {
+      navigator.share({ title: 'Мем от ШАТУН', text: 'Зацени жёлтый мем!' }).catch(function() {});
+      downloadBlob(blob, 'shatun_meme.png');
+      showStatus('⚠ Файлы не шарятся — скачал');
+    } else {
+      downloadBlob(blob, 'shatun_meme.png');
+      showStatus('⚠ Шаринг не поддерживается — скачал');
+    }
+  });
+});
+
+document.getElementById('openBtn').addEventListener('click', function() {
+  var scale = opt2x.checked ? 2 : 1;
+  makeBlob('image/jpeg', scale, function(blob) {
+    showResult(blob);
+    window.open(URL.createObjectURL(blob), '_blank');
+  });
+});
+
+/* ============ Categories ============ */
+function initCategories() {
+  CATEGORIES = [
+    /* ===== Станции и страховка ===== */
+    { id: 'stations', name: 'Станции и страховка', types: ['all'], blocks: [
+      ['якорь мне в жопу!', 'разновидности ненадёжных станций'],
+      ['станции из говна и палок', 'где взять столько палок?'],
+      ['положил хуй', 'как застраховаться, когда всё закончилось?'],
+      ['на что крепить станцию?', 'на веру, скотч и три карабина'],
+      ['что общего у станции и мечты?', 'обе держатся на честном слове'],
+      ['сколько стоит твоя страховка?', 'бесценно, если не думать о последствиях'],
+      ['страховка на честном слове', 'напарник отвернулся'],
+      ['сократились по верёвке', 'минус напарник — плюс скорость'],
+      ['верёвка кончилась', 'напарник говорит: сейчас сократимся'],
+      ['страховка из верёвки', 'главное — не дёргать'],
+      ['срыв на страховке', 'напарник не заметил'],
+      ['крючья из гвоздей', 'держат, пока никто не дышит'],
+      ['карабин-самопал', 'страшно, но дёшево'],
+      ['стропа из лифчика', 'прочность проверена'],
+      ['закладка из камня', 'держится на вере в лучшее'],
+      ['станция на трёх точках', 'две из них — оптимизм'],
+      ['верхняя страховка', 'снизу страхует тот, кто не умеет'],
+      ['нижняя страховка', 'когда до земли далеко, а до бога близко'],
+      ['перила из верёвки', 'главное — не смотреть вниз'],
+      ['самостраховка усом', 'ус не выдержал'],
+      ['оттяжка на сопле', 'сопля держит'],
+      ['страховка через плечо', 'плечо потом отвалится'],
+      ['выдача верёвки', 'напарник орёт: страхуй, блядь!'],
+      ['страховочный узел', 'завязал как попало'],
+      ['восьмёрка на карабине', 'карабин не той системы'],
+      ['гаситель рывка', 'гасит вместе с надеждой'],
+      ['станция на дереве', 'дерево было против'],
+      ['станция на шлямбуре', 'шлямбур был вчера'],
+      ['станция из ледоруба', 'ледоруб в рюкзаке'],
+      ['страховка на рельефе', 'рельеф не согласен'],
+      ['страховочная цепочка', 'звенья из говна и палок'],
+      ['страховка на снегу', 'снег ушёл'],
+      ['страховка на льду', 'лёд треснул'],
+      ['страховка на скале', 'скала посыпалась'],
+      ['страховка в трещине', 'трещина не держит'],
+      ['страховка на крюке', 'крюк вылетел'],
+      ['страховка на точке', 'точка была виртуальной'],
+      ['страховка на сопле', 'сопля высохла'],
+      ['страховка на мате', 'мат — это коврик'],
+      ['страховка на страховке', 'страховщик уволился'],
+      ['страховка от падения', 'падение неизбежно']
+    ]},
+
+    /* ===== Горы ===== */
+    { id: 'mountains', name: 'Горы, лёд, высота', types: ['mountains'], blocks: [
+      ['положительный рельеф', 'на каком рельефе лучше всего лежать?'],
+      ['вопросы про осыпи', 'как не посыпаться?'],
+      ['умственное отклонение от маршрута', 'преимущество или диагноз?'],
+      ['поехать кукухой', 'ТОП путешествий без бензина'],
+      ['на 8000 мозг отключился', 'зато ноги сами идут в пропасть'],
+      ['дышащие трусы', 'считается ли это допингом на высоте?'],
+      ['растяжка, йога, МФР', 'чем заняться на 8000 в непогоду'],
+      ['я уже мокренькая', 'как лазать в дождь?'],
+      ['снег за шиворот', 'бодрит и мотивирует'],
+      ['камнепад в Безенгах', 'каска спасла, кирпичи в штанах остались'],
+      ['сброс рюкзака в пропасть', 'стало легче, но жрать нечего'],
+      ['шторм на гребне', 'палатка улетела, ты держишься за скалу'],
+      ['высота 5000', 'ты уже не турист, ты воспоминание'],
+      ['высота 6000', 'кислород закончился, оптимизм тоже'],
+      ['высота 7000', 'ты уже не здесь'],
+      ['трещина в леднике', 'прыжок веры'],
+      ['снежный мост', 'доверие на честном слове'],
+      ['снежная пещера', 'ночёвка в морозилке'],
+      ['бивуак на снегу', 'романтика со льдом'],
+      ['спуск по осыпи', 'каждые два шага — полёт'],
+      ['гребень хребта', 'ветер сдувает'],
+      ['штормовой ветер', 'палатка превратилась в парашют'],
+      ['снегопад на перевале', 'видимость ноль, настроение минус'],
+      ['кислородное голодание', 'галлюцинации и разговоры с камнями'],
+      ['лавина вдалеке', 'надеемся, что не наша'],
+      ['вертолёт не прилетит', 'погода нелётная, идём пешком'],
+      ['снежная слепота', 'очки забыл дома'],
+      ['высотный кашель', 'зато не молчишь'],
+      ['снег в июне', 'лето пришло по расписанию зимы'],
+      ['метель в мае', 'праздник непослушания'],
+      ['гроза на маршруте', 'молиться или бежать?'],
+      ['град размером с горох', 'каска — лучшее вложение'],
+      ['туман густой', 'видимость ноль, оптимизм минус'],
+      ['жарко +35', 'вода в котелке кипит сама'],
+      ['ночной заморозок', 'утром спальник примерз к траве'],
+      ['ливень стеной', 'палатка превратилась в бассейн'],
+      ['роса утром', 'кроссовки мокрые до обеда'],
+      ['смена погоды каждый час', 'гардероб на все сезоны'],
+      ['солнце и ветер', 'обгорел и замёрз одновременно'],
+      ['штормовое предупреждение', 'инструктор сказал: идём'],
+      ['гром и молния', 'котелок звенит от напряжения'],
+      ['духота в походе', 'воздуха нет, зато комары есть'],
+      ['резкое похолодание', 'все куртки на себя, и ещё одну'],
+      ['горный козёл на скале', 'ты или он?'],
+      ['як на тропе', 'уступи дорогу'],
+      ['орёл над головой', 'кружит, ждёт'],
+      ['сурок свистит', 'предупреждает или смеётся?'],
+      ['снежный барс', 'видел только след'],
+      ['баран на гребне', 'круче тебя'],
+      ['мышь-полёвка в палатке', 'тоже альпинист'],
+      ['муха на снегу', 'откуда ты?']
+    ]},
+
+    /* ===== Спасработы ===== */
+    { id: 'rescue', name: 'Спасработы и травмы', types: ['all'], blocks: [
+      ['где ещё так отдохнёшь?', 'ТОП 10 ортопедических носилок'],
+      ['один тут отдыхаешь?', 'как познакомиться на спасработах'],
+      ['может въебать ему?', 'худшие шутки с пострадавшими'],
+      ['это разъёб!', 'как правильно вызвать помощь?'],
+      ['стоп-слово на спасработах', 'правда или миф?'],
+      ['не в бровь, а в глаз', 'неизбежные участи старшего тренера'],
+      ['носилки из палок', 'проверено на старшем тренере'],
+      ['шутка про пострадавшего', 'смешно, пока он не услышал'],
+      ['скорая не доедет', 'выносим на себе'],
+      ['вертолёт МЧС', 'погода нелётная, ждите'],
+      ['аптечка с йодом 2015', 'просрочена, но мы верим'],
+      ['мозоль размером с пятак', 'пластырь кончился вчера'],
+      ['колено вывернул', 'сам виноват, до лагеря ползком'],
+      ['перелом на перевале', 'привязали к лыже и поехали'],
+      ['обморок от голода', 'съел шоколадку и ожил'],
+      ['вывих плеча', 'вправили сами, с криком'],
+      ['ушиб копчика', 'смешно только со стороны'],
+      ['порезался ножом', 'заклеил скотчем'],
+      ['укусила змея', 'отсосали яд и палец'],
+      ['простуда в походе', 'чай с малиной и всё'],
+      ['температура под 40', 'герой маршрута'],
+      ['аптечка пуста', 'осталась только надежда'],
+      ['йод закончился', 'используем грязь'],
+      ['зелёнка засохла', 'лечимся матом'],
+      ['спасение утопающих', 'дело рук самих утопающих'],
+      ['растяжение связок', 'бинт из футболки'],
+      ['обезвоживание', 'пей, пока не поздно'],
+      ['эвакуация', 'вертолёт, МЧС или свои ноги'],
+      ['сломал ногу', 'до лагеря ползком'],
+      ['обморозился', 'зато красивые фото'],
+      ['потерял сознание', 'очнулся в спальнике'],
+      ['сотрясение', 'голова гудит, идём дальше'],
+      ['травма на перевале', 'лыжа вместо шины'],
+      ['книга жалоб на перевале', 'за и против?'],
+      ['сколько стоит вертолёт?', 'погода нелётная, ждите пешком'],
+      ['кто виноват в травме?', 'сам виноват, но инструктор тоже хорош']
+    ]},
+
+    /* ===== Снаряга ===== */
+    { id: 'gear', name: 'Снаряга и рюкзак', types: ['all'], blocks: [
+      ['дёшево и сердито', 'как понять, что перед вами подделка?'],
+      ['эксперимент!', 'пихаем сертифицированное снаряжение в несертифицированные щели!'],
+      ['история с обложки', 'заменяем коперхеды подручными средствами'],
+      ['покрыть хуями', 'замена крешпедов подручными средствами'],
+      ['бензиновая горелка', 'и другие признаки богатства'],
+      ['поддельный Gore-Tex', 'промок, но зато с логотипом'],
+      ['кошки из тапочек', 'главное — уверенный вид на осыпи'],
+      ['советский рюкзак «Ермак»', 'переживёт ядерную зиму и твоих внуков'],
+      ['пенка 5 мм', 'спа на камнях бесплатно'],
+      ['самонадувающийся коврик', 'сдулся к утру вместе с надеждой'],
+      ['дождевик-пакет', 'модно, дёшево, бесполезно'],
+      ['фонарик без батареек', 'приятно лежать в руке'],
+      ['ремонт палатки скотчем', 'держит до утра'],
+      ['примус облил спиртом', 'и спалил брови'],
+      ['починил весло скотчем', 'доедем'],
+      ['дно пробито', 'подложил ветки'],
+      ['котелок с пригарью', 'вкус дыма гарантирован'],
+      ['топор вместо ножа', 'разделываем всё, включая хлеб'],
+      ['рюкзак весит больше тебя', 'зато пятая пара трусов на всякий'],
+      ['взял горелку — забыл газ', 'зато три топора и гитара'],
+      ['список в голове', 'в голове пусто, в рюкзаке 40 кг'],
+      ['30 кг на три дня', 'это не поход, это переезд'],
+      ['сборы за 15 минут', 'трусы, паспорт, верёвка — поехали'],
+      ['на дне рюкзака', 'тушёнка 2012 и чужой носок'],
+      ['вес рюкзака после дождя', 'плюс два килограмма воды'],
+      ['аптечка на 5 кг', 'уголь, пластырь, надежда'],
+      ['спички в гермомешке', 'святыня'],
+      ['термос в рюкзаке', 'вес +1 кг, счастье +10'],
+      ['а вдруг пригодится?', 'пригодилось только чувство тяжести'],
+      ['весы в аэропорту', 'показывают 32 кг и зарплату за перевес'],
+      ['резиновые сапоги в рюкзаке', 'на случай дождя и потопа'],
+      ['распределение веса', 'у кого рюкзак легче, тот и хитрее'],
+      ['укладка рюкзака', 'всё на дне, всё не то'],
+      ['потерял ложку', 'ел руками'],
+      ['спальник наизнанку', 'не греет, но веселит']
+    ]},
+
+    /* ===== Люди ===== */
+    { id: 'people', name: 'Люди и типажи', types: ['all'], blocks: [
+      ['инструктор-алкоголик', 'горе в группе, но с ним весело'],
+      ['инструктор-тиран', 'я сказал — все пошли, даже если это овраг'],
+      ['инструктор-мамочка', 'всех накормит, обнимет и построит'],
+      ['инструктор-садист', 'любит, когда страдают, и гордится этим'],
+      ['инструктор-пофигист', 'всё будет хорошо. или нет'],
+      ['инструктор-философ', 'говорит о смысле бытия, пока группа мокнет'],
+      ['инструктор-новичок', 'сам не знает, куда ведёт, но ведёт уверенно'],
+      ['инструктор-бывалый', '35 лет в походах, всё повидал и молчит'],
+      ['инструктор-хвастун', '100 раз на Эльбрус, правда один'],
+      ['инструктор-паникёр', 'всё плохо, но идём дальше'],
+      ['инструктор-оптимист', 'всё хорошо, но это не точно'],
+      ['инструктор-диктатор', 'его слово — закон, обсуждению не подлежит'],
+      ['инструктор-романтик', 'рассветы, закаты, стихи у костра'],
+      ['инструктор-прагматик', 'считает калории и километры, забывая про людей'],
+      ['инструктор-параноик', 'всё проверит дважды, потом ещё раз'],
+      ['инструктор-фаталист', 'что будет, то будет — и это не утешает'],
+      ['инструктор-лжец', 'обещает легко, ведёт в пиздец'],
+      ['инструктор-мазохист', 'чем хуже, тем ему лучше'],
+      ['инструктор-провокатор', 'любит стравливать новичков'],
+      ['инструктор-пастух', 'считает группу по головам'],
+      ['инструктор-кулинар', 'готовит так, что лучше бы не готовил'],
+      ['инструктор-шутник', 'анекдот за анекдотом, группа стонет'],
+      ['инструктор-гедонист', 'в рюкзаке вино и шоколад, остальное вторично'],
+      ['инструктор-аскет', 'спит на камнях, ест сухари, доволен'],
+      ['инструктор-циник', 'всё, что было, — это было, идите дальше'],
+      ['инструктор-молчун', 'за поход сказал три слова, два из них матом'],
+      ['инструктор-артист', 'поёт, играет, веселит — работает за еду'],
+      ['старший инструктор', 'легенда ШАТУНа и угроза медведям'],
+      ['гид с десятью новичками', 'орден посмертно'],
+      ['спасатель МЧС', 'защитник, уставший вас вытаскивать'],
+      ['напарник в связке', 'верность и мокрый спальник'],
+      ['новичок-штурман', 'авторитет без карты'],
+      ['новичок с новыми ботинками', 'наивность'],
+      ['новичок, сбежавший из лагеря', 'беглец без компаса'],
+      ['дежурный по кухне', 'труд без награды'],
+      ['завхоз в лагере', 'беда, но с полной кладовкой'],
+      ['сосед по палатке', 'кошмар без права выселения'],
+      ['повар в лагере', 'спасение и последняя надежда'],
+      ['штурман группы', 'все молчат, когда спрашивают'],
+      ['замыкающий', 'самый медленный и мудрый'],
+      ['лидер группы', 'тот, у кого карта'],
+      ['кто забыл ложку', 'ест руками и не жалуется'],
+      ['кто забыл палатку', 'коллективный сон в обнимку'],
+      ['кто взял термос', 'спор длиной в маршрут'],
+      ['кто съел печенье', 'убийство раскрыто, печенье нет'],
+      ['кто-то принёс гитару', 'вес +3 кг, атмосфера +100'],
+      ['любитель женщин после отбоя', 'и другие обитатели ночного лагеря']
+    ]},
+
+    /* ===== Лес и звери ===== */
+    { id: 'wild', name: 'Лес, звери, ягоды', types: ['hiking'], blocks: [
+      ['медведь выебал палатку', 'сгущёнку забрал, людей оставил'],
+      ['клещ в паху', 'сувенир с Алтая на всю жизнь'],
+      ['комары вынесли мясо', 'остались только кости и мат'],
+      ['мышь сожрала ремень', 'теперь рюкзак держится на честном слове'],
+      ['ёжик унёс ботинок', 'он был более организован, чем ты'],
+      ['медведь лучше знает маршрут', 'и куда идти, и кого есть'],
+      ['лось в палатке', 'сюрприз на утро'],
+      ['змея в спальнике', 'экзотика без доплаты'],
+      ['пчёлы у костра', 'было больно, но весело'],
+      ['муравьи в гречке', 'дополнительный белок'],
+      ['комар — это авиация противника', 'бесшумная и злая'],
+      ['медвежий след у входа', 'здравствуй, сосед'],
+      ['комары размером с воробья', 'нападение авиации'],
+      ['ёжик украл сапог', 'переговоры с местной фауной'],
+      ['медведь вышел на тропу', 'кто быстрее бегает с рюкзаком?'],
+      ['кто-то шуршит в кустах', 'это не медведь, это хуже — турист'],
+      ['белка украла орехи', 'запасы на зиму уменьшились'],
+      ['волки воют', 'или это инструктор храпит'],
+      ['паук в спальнике', 'сосед по койке'],
+      ['кабан перевернул котелок', 'ужин отменяется'],
+      ['заяц украл морковку', 'запасы тают'],
+      ['лиса заглянула в лагерь', 'и ушла с колбасой'],
+      ['муха в супе', 'дополнительный белок'],
+      ['мухомор во рту', 'цветы в глазах, вертолёт над головой'],
+      ['собирал грибы', 'собрал медведя, грибы остались'],
+      ['белый гриб', 'белая горячка, с кем не бывает'],
+      ['все грибы съедобны', 'но некоторые только один раз'],
+      ['черника в кружке', 'блевать фиолетовым — красиво'],
+      ['волчья ягода', 'не ешь, но попробуй'],
+      ['настойка мухоморов', 'инструктор всё видит'],
+      ['грибник в лесу', 'не профессия, состояние'],
+      ['кто ел странные грибы', 'с ним больше не разговаривают'],
+      ['собирал лисички', 'жёлтые пятна на репутации'],
+      ['нашёл подосиновик', 'оказался ложный, но съели'],
+      ['ягодный сезон', 'потом не узнать себя в зеркале'],
+      ['кто съел все ягоды', 'медведь не оставил шансов'],
+      ['брусника в кармане', 'пятно на штанах навсегда'],
+      ['земляника под ногами', 'собрать невозможно'],
+      ['опята на пне', 'жаркое будет'],
+      ['поганки в корзине', 'спасибо, не съели'],
+      ['лисички в траве', 'жёлтые пятна на одежде'],
+      ['мухомор — не еда', 'но красивый'],
+      ['кто съел чернику', 'язык синий у всех'],
+      ['грибы в кастрюле', 'либо ужин, либо больница'],
+      ['бледная поганка', 'на вид как шампиньон'],
+      ['белые грибы — мечта', 'корзина и жаркое'],
+      ['клюква на болоте', 'мокрые ноги в придачу'],
+      ['голубика', 'рот синий, душа рада'],
+      ['я знаю короткую дорогу', 'и ведёт она в бурелом'],
+      ['вышли к воинской части', 'привет, охрана'],
+      ['трек сел на 3%', 'идём по жопе и интуиции'],
+      ['три сосны — проклятый ориентир', 'кружатся все'],
+      ['азимут по солнцу', 'в пасмурную погоду'],
+      ['прошли 20 км не туда', 'зато красивые виды'],
+      ['GPS врёт', 'или это мы в жопе'],
+      ['заблудились в трёх соснах', 'и это не метафора'],
+      ['вышли к свалке', 'романтика'],
+      ['карта в голове', 'а голова в облаках'],
+      ['компас врёт', 'или это мы'],
+      ['ночной поход', 'ориентирование по мату'],
+      ['заблудились', 'спросили у грибника, стало хуже'],
+      ['вышли к болоту', 'карта обещала лес'],
+      ['трек закончился', 'идём по звёздам']
+    ]},
+
+    /* ===== Вода ===== */
+    { id: 'water', name: 'Сплавы и вода', types: ['water'], blocks: [
+      ['оверкиль на пороге', 'вёсла уплыли, экипаж булькает'],
+      ['гермомешок с дыркой', 'телефон утонул, зато сухой паёк всплыл'],
+      ['весло по голове', 'мастер-класс по гребному слалому'],
+      ['водка как спасжилет', 'главное — не дышать под водой'],
+      ['сплав по канаве', 'бутылки плывут быстрее катамарана'],
+      ['сухой костюм потёк', 'зато внутри тепло и мокро'],
+      ['катамаран из говна и палок', 'главное — не развалиться до обеда'],
+      ['спасжилет без тесёмок', 'всплывает только шапка'],
+      ['брызги в лицо', 'весло в руку, паника в глаза'],
+      ['гребёшь 8 часов', 'и ненавидишь всё вокруг'],
+      ['река зовёт', 'и топит'],
+      ['брод по пояс', 'носки сушатся на зубах'],
+      ['сплав по мусорной реке', 'собираем урожай'],
+      ['порог четвёртой категории', 'вёсла вверх, молитва внутрь'],
+      ['спасжилет надувной', 'сдулся вместе с надеждой'],
+      ['гермомешок с трещиной', 'телефон утонул красиво'],
+      ['весло сломано', 'гребём руками и матом'],
+      ['катамаран перевернулся', 'экипаж всплыл, кроме одного'],
+      ['река обмелела', 'идём пешком по камням'],
+      ['брод на Кольском', 'утопил ботинки вместе с планами'],
+      ['переправа по верёвке', 'мокрый по пояс, но живой'],
+      ['вода в рюкзаке', 'гермомешок не помог'],
+      ['весло уплыло', 'гребём чем придётся'],
+      ['катамаран на мели', 'толкаем и материмся'],
+      ['рыба плеснула', 'или это утопленник'],
+      ['утки на реке', 'крякают и уплывают'],
+      ['лягушка в лодке', 'пассажир без билета'],
+      ['рак в котелке', 'сам пришёл'],
+      ['комар над водой', 'авиация противника'],
+      ['клещ на весле', 'зачем он там?'],
+      ['мышь плывёт', 'или это крыса'],
+      ['комар в ухо', 'ночной кошмар'],
+      ['мошка в глазах', 'и в супе'],
+      ['стрекоза над головой', 'вертолёт разведки'],
+      ['цапля на берегу', 'рыбачит лучше тебя'],
+      ['бобр на реке', 'строит плотину, портит маршрут'],
+      ['выдра', 'или это бобр?'],
+      ['змей в воде', 'плывёт как торпеда'],
+      ['водомерка', 'ходит по воде, ты не можешь'],
+      ['и рыбку съесть, и на переправу сесть', 'инструкция по спасению на воде в картинках']
+    ]},
+
+    /* ===== Еда ===== */
+    { id: 'food', name: 'Жратва и кухня', types: ['all'], blocks: [
+      ['тушёнка 2012 года', 'ботулизм идёт бонусом'],
+      ['кто спиздил сало?', 'следствие ведут голодные туристы'],
+      ['гречка с песком', 'хрустит — значит свежая'],
+      ['суп из комаров', 'белок и месть одновременно'],
+      ['тушёнка с личинками', 'мясо с гарниром в одном флаконе'],
+      ['кто забыл соль?', 'суп не солёный, поход испорчен'],
+      ['съел последнюю печеньку', 'конфликт перерос в разборки'],
+      ['спирт для горелки', 'спирт теперь в тебе, горелка пустая'],
+      ['завтрак туриста', 'бутерброд с колбасой и подвиг'],
+      ['сгущёнка на десерт', 'банка на всех, ложка у избранных'],
+      ['суп с пеплом', 'пепел для текстуры, вкус дыма'],
+      ['кто-то съел моё сало', 'тот не турист, тот тактик'],
+      ['сублиматы за 3000р', 'на вкус как картон, но с надеждой'],
+      ['каша из топора', 'топор съели, каша остыла'],
+      ['соль — это валюта', 'валюту прячут в носке'],
+      ['понос от речной воды', 'таблетка из лужи не спасла'],
+      ['обед из одного котелка', 'ложки по очереди без обид'],
+      ['жареные сосиски', 'праздник живота в полях'],
+      ['кто-то ест мясо', 'кто-то смотрит голодно'],
+      ['сахар в горло', 'не наркотик, но эффект тот же'],
+      ['бутерброд с колбасой', 'валюта дороже доллара'],
+      ['печёная картошка', 'в золе и счастье'],
+      ['рыбалка на стоянке', 'улов или сказки'],
+      ['макароны по-походному', 'с тушёнкой и песком'],
+      ['чай из пакетика', 'пакетик один, кипяток общий'],
+      ['шоколадка пополам', 'счастье длилось 30 секунд'],
+      ['сало с чесноком', 'лекарство от всего, кроме поноса'],
+      ['лук и картошка', 'золото похода'],
+      ['котелок на всех', 'ложка последняя'],
+      ['горелка погасла', 'ужин откладывается']
+    ]},
+
+    /* ===== Палатка ===== */
+    { id: 'tent', name: 'Палатка и соитие', types: ['all'], blocks: [
+      ['трёхместка на пятерых', 'тесно, но весело'],
+      ['скрип пенок на весь лагерь', 'инструктор завидует, но молчит'],
+      ['спальник на двоих', 'по уставу, для обогрева'],
+      ['беременность на перевале', 'демография не дремлет'],
+      ['жена в одном отряде', 'любовница в соседнем — романтика'],
+      ['палатка на двоих', 'а проснулись втроём'],
+      ['кто с кем в палатке?', 'перекличка утром, победителей нет'],
+      ['секс в палатке', 'оба в куртках и в касках'],
+      ['презерватив в кармане', 'сувенир из прошлого похода'],
+      ['утром стыд', 'вечерняя смелость'],
+      ['кто-то храпит', 'кто-то охает — соседи не спят'],
+      ['походная любовь', 'до первого дождя'],
+      ['романтика в палатке', 'скрип пенок и звёзды'],
+      ['песни у костра', 'все фальшивят, но душевно'],
+      ['первый поход — первая любовь', 'и первый понос'],
+      ['ночь в палатке', 'как в общаге, только холоднее'],
+      ['спальник замёрз', 'прижмись к соседу'],
+      ['пять минут тишины', 'на весь район слышно'],
+      ['утро после ночёвки', 'кто-то с кем-то, а кто-то с котелком'],
+      ['обогрев по уставу', 'только с разрешения инструктора'],
+      ['беременность в походе', 'инструктор стал папой'],
+      ['ночь длинная, спальник один', 'выводы делайте сами'],
+      ['кто в палатке главный?', 'тот, кто сверху'],
+      ['согреться можно всегда', 'инструктор рекомендует'],
+      ['одеяло одно на всех', 'и не только одеяло'],
+      ['походный роман', 'продолжение в городе'],
+      ['на двоих один спальник', 'и так всю неделю'],
+      ['кто первый в палатку', 'тот и выбирает место'],
+      ['ночной шёпот в палатке', 'соседи всё слышали'],
+      ['зажигалка в темноте', 'и не только она'],
+      ['не трогай мою пенку', 'или трогай, но осторожно'],
+      ['под одним одеялом', 'как в песне, но холоднее'],
+      ['в палатке тесно', 'зато весело'],
+      ['палатка на пятерых', 'главное — не дышать'],
+      ['кто-то принёс вино', 'остальное было делом техники'],
+      ['двое в спальнике', 'третий в котелке'],
+      ['обнимашки с котелком', 'хоть что-то тёплое'],
+      ['ночь, палатка, двое', 'продолжение следует'],
+      ['спальник-двойка', 'стандартная комплектация'],
+      ['утром не вспомнить', 'что было в палатке'],
+      ['тихий час', 'но не для всех'],
+      ['нежности у костра', 'пока остальные спят'],
+      ['спальник с дыркой', 'и не только для вентиляции'],
+      ['по инструкции — на двоих', 'но никто не признаётся'],
+      ['в палатке жарко', 'не только от спальника'],
+      ['ночной шорох', 'это не медведь, это парочка'],
+      ['обогрев изнутри', 'по рекомендации инструктора'],
+      ['походная романтика', 'с последствиями'],
+      ['за стенкой шёпот', 'у костра переглядываются']
+    ]},
+
+    /* ===== Жёлтая пресса ===== */
+    { id: 'press', name: 'Жёлтая пресса', types: ['all'], blocks: [
+      ['поступила информация', 'лучшие фразы для флешбеков'],
+      ['история с обложки', 'я не скажу, когда наступит кризис, но будут знаки'],
+      ['женский сбор', 'как собраться на гору, если вы женщина?'],
+      ['залетевший рилс', 'нужно ли на нём жениться?'],
+      ['онлифанс', 'где посмотреть лекции, если не пускают на семинар?'],
+      ['Привет, GPT!', 'сделай правдоподобные фото с вершины на этот раз', 'грязная правда об экспедиции на Манаслу'],
+      ['факельное шествие', 'что делать, если вас не пускают на мероприятие?'],
+      ['блядский цирк', 'где пройдёт торжественный вечер ФАР 2026?'],
+      ['тройное дно', 'как пробить вообще всё?'],
+      ['золотой ледоруб', 'в коммерческом альпинизме за и против'],
+      ['тысяча извинений и скидка на продукцию Венто', 'средства для снятия позора'],
+      ['как привязать к себе мужчину', 'всё о спусках с сопровождающим'],
+      ['это что, тренироваться теперь нужно???', 'как сдать очередные нормативы? ШОК!'],
+      ['поедание сладкого, просмотр рилсов, литрбол', 'СФП, не вошедшее в альпкнижку'],
+      ['Выносим сор из избы', 'является ли срач в чате достоверной информацией?', 'СПЕЦРАССЛЕДОВАНИЕ!'],
+      ['конкурс от ШАТУНа', 'приз — неделя без дежурства по кухне'],
+      ['в диких условиях', 'жизнь от заправки до заправки'],
+      ['порно в палатке', 'пока инструктор спит'],
+      ['кто трахнул новичка?', 'опрос свидетелей у костра'],
+      ['кто-то стонал в палатке', 'это был инструктор, ему снился маршрут'],
+      ['вопрос про секс в походе', 'как, где, с кем, в какое время?'],
+      ['спальник сломался', 'застёжка порвалась, ты голый'],
+      ['а у вас точно второй разряд?', 'неудобные вопросы у костра'],
+      ['книга жалоб на вершине', 'за и против'],
+      ['секретная методичка*', '*она вам не поможет'],
+      ['место для занятий', 'как выбрать?'],
+      ['ростовая станция', 'критерии и необходимое снаряжение'],
+      ['что делать на 8000 в непогоду?', 'растяжка, йога, МФР'],
+      ['как согреться в палатке?', 'инструктор рекомендует прижаться'],
+      ['почему в палатке тесно?', 'трёхместка на пятерых, главное не дышать'],
+      ['что надеть на свидание в спальнике?', 'второй спальник'],
+      ['сколько весит твой рюкзак?', 'больше тебя, зато пятая пара трусов'],
+      ['что взять на три дня?', '30 кг и гитару'],
+      ['зачем ты взял топор?', 'вместо ножа, хлеб резать'],
+      ['кто украл сало?', 'следствие ведут голодные туристы'],
+      ['как не утонуть в котелке?', 'мастер-класс для новичков'],
+      ['почему медведь ушёл довольный?', 'сгущёнку забрал, людей оставил'],
+      ['что делать при встрече с медведем?', 'бежать быстрее инструктора'],
+      ['съедобен ли этот гриб?', 'все грибы съедобны, но некоторые один раз'],
+      ['почему рот синий?', 'черника в кружке, блевать фиолетовым красиво'],
+      ['как выйти к людям из леса?', 'спросили у грибника, стало хуже'],
+      ['где твой компас?', 'врёт, как и GPS'],
+      ['почему вы прошли 20 км не туда?', 'зато красивые виды'],
+      ['как ориентироваться в тумане?', 'по мату и интуиции'],
+      ['что делать при оверкиле?', 'вёсла уплыли, экипаж булькает'],
+      ['где твой гермомешок?', 'телефон утонул, зато сухой паёк всплыл'],
+      ['почему весло по голове?', 'мастер-класс по гребному слалому'],
+      ['водка как спасжилет?', 'главное — не дышать под водой'],
+      ['как перевернуться красиво?', 'порог четвёртой категории, молитва внутрь'],
+      ['что делать, если река обмелела?', 'идём пешком по камням и материмся'],
+      ['кто живёт в твоём спальнике?', 'паук, змея и немного надежды'],
+      ['почему ты не спишь?', 'кто-то храпит, кто-то охает'],
+      ['что было ночью в палатке?', 'соседи всё слышали'],
+      ['сколько человек в трёхместке?', 'пятеро, и никто не против'],
+      ['что подарить туристу?', 'кулон из спрессованного носка на удачу'],
+      ['как поднять настроение в группе?', 'кто-то принёс вино'],
+      ['почему все ждут инструктора?', 'он ушёл в туман и вернулся медведем'],
+      ['как пережить дождь?', 'я уже мокренькая, но иду дальше'],
+      ['что делать, если палатка улетела?', 'держись за дежурного'],
+      ['почему котелок звенит?', 'гром и молния, все молятся'],
+      ['как спастись от комаров?', 'репеллент остался дома, надежда тоже'],
+      ['почему рюкзак такой тяжёлый?', 'а вдруг пригодится?'],
+      ['что взять на всякий случай?', 'три топора и гитару'],
+      ['как починить весло?', 'скотч и вера в лучшее'],
+      ['на чём держится палатка?', 'на скотче и честном слове'],
+      ['кто вывернул колено?', 'сам виноват, до лагеря ползком'],
+      ['что делать при переломе на перевале?', 'привязать к лыже и поехали'],
+      ['где йод?', 'просрочен в 2015, но мы верим'],
+      ['что делать, если аптечка пуста?', 'осталась только надежда и мат'],
+      ['как лечить мозоль размером с пятак?', 'пластырь кончился вчера'],
+      ['что делать при укусе змеи?', 'отсосали яд и палец'],
+      ['почему все смеются над пострадавшим?', 'худшие шутки на спасработах'],
+      ['как познакомиться в горах?', 'один тут отдыхаешь?'],
+      ['какие носилки выбрать?', 'ТОП 10 ортопедических'],
+      ['сколько стоит вертолёт МЧС?', 'погода нелётная, ждите пешком'],
+      ['кто главный в ШАТУНе?', 'тот, у кого ключи от ГАЗ-66'],
+      ['зачем тренироваться?', 'чтобы сдать нормативы. ШОК!'],
+      ['приз за победу в конкурсе?', 'неделя без дежурства'],
+      ['как выглядит подделка?', 'дёшево и сердито'],
+      ['куда пихать снаряжение?', 'в несертифицированные щели'],
+      ['что делать с сертификатом?', 'эксперимент!'],
+      ['нужен ли ледоруб на осыпи?', 'лучше каска и кирпичи в штанах'],
+      ['как понять, что ты на высоте?', 'мозг отключился, ноги сами идут'],
+      ['что есть на десерт?', 'сгущёнка: банка на всех, ложка у избранных'],
+      ['почему все едят руками?', 'потерял ложку'],
+      ['кто забыл палатку?', 'коллективный сон в обнимку'],
+      ['что делать, если холодно?', 'прижмись к соседу по уставу'],
+      ['как не замёрзнуть ночью?', 'один спальник на двоих'],
+      ['сколько людей в спальнике?', 'двое, но третий в котелке'],
+      ['как согреться изнутри?', 'по рекомендации инструктора'],
+      ['кто с кем в палатке?', 'перекличка утром, победителей нет'],
+      ['как скрыть скрип пенок?', 'никак, инструктор завидует'],
+      ['что взять на романтический бивак?', 'зажигалку, вино и каску'],
+      ['почему в палатке жарко?', 'не только от спальника'],
+      ['как не вспомнить утро?', 'спальник с дыркой'],
+      ['что делать с одеялом?', 'одно на всех, и не только одеяло'],
+      ['как стать лидером группы?', 'возьми карту'],
+      ['кто такой штурман?', 'авторитет без карты'],
+      ['почему замыкающий молчит?', 'самый медленный и мудрый'],
+      ['как узнать гида-лжеца?', 'обещает легко, ведёт в пиздец'],
+      ['что делает инструктор-пастух?', 'считает группу по головам'],
+      ['почему инструктор-молчун молчит?', 'за поход три слова, два матом'],
+      ['что в рюкзаке у гедониста?', 'вино и шоколад, остальное вторично'],
+      ['как стать легендой?', 'старший инструктор, угроза медведям'],
+      ['почему гид с десятью новичками?', 'орден посмертно'],
+      ['что делает напарник в связке?', 'верность и мокрый спальник'],
+      ['на что смотреть в походе?', 'красивые фото для инстаграма и панихиды'],
+      ['как стать блогером в горах?', 'штатив тяжелее рюкзака'],
+      ['почему рилс с вершины?', 'а в кустах пакет с какашками'],
+      ['что за глэмпер увидел комара?', 'экстренная эвакуация'],
+      ['что главное после похода?', 'мыло и душ'],
+      ['почему дома скучно?', 'хочу обратно в палатку'],
+      ['что делать с горелкой на аванс?', 'жена не поняла'],
+      ['как относится к походу?', 'стокгольмский синдром, хочу ещё'],
+      ['что обещает прогноз?', 'солнце, но дождь по расписанию'],
+      ['почему палатка улетела?', 'ветер сдувает, держись за котелок'],
+      ['что делать при граде с горох?', 'каска — лучшее вложение'],
+      ['почему носки мокрые?', 'роса утром и кроссовки до обеда'],
+      ['сколько сезонов за день?', 'смена погоды каждый час, гардероб на всё'],
+      ['как обгореть и замёрзнуть сразу?', 'солнце и ветер'],
+      ['что сказал инструктор при шторме?', 'идём!'],
+      ['почему котелок звенит?', 'гром и молния'],
+      ['что за праздник в мае?', 'метель'],
+      ['почему воздух кончился?', 'духота и комары'],
+      ['как одеться при похолодании?', 'все куртки на себя, и ещё одну'],
+      ['сколько стоит поход?', 'дешевле купить вертолёт'],
+      ['что дал спонсор?', 'три карабина и флаг'],
+      ['куда ушли спонсоры?', 'как и медведь'],
+      ['что с бюджетом?', 'кончился вместе с энтузиазмом'],
+      ['как долететь бизнес-классом?', 'обратно на собаках'],
+      ['где багаж?', 'в другом полушарии'],
+      ['сколько стоит бензин?', 'крыло самолёта'],
+      ['за что доплата?', 'за сухие дрова в три конца'],
+      ['что делать с деньгами?', 'на ветер и бензин'],
+      ['какой бюджетный вариант?', 'палатка из полиэтилена'],
+      ['подарок читателям!', 'бесплатный талон на посещение психолога вне очереди*', '*только для женотипов'],
+      ['подарок читателям!', 'лучшие заговоры на полный бак'],
+      ['подарок читателям!', 'выкройка спальника-мешка для тела'],
+      ['подарок читателям!', 'календарь мокрой пенки сезона'],
+      ['подарок читателям!', 'кулон из спрессованного носка на удачу'],
+      ['подарок читателям!', 'сертификат на бесплатный ветер в лицо'],
+      ['подарок читателям!', 'экскурсия по самым злачным кустам'],
+      ['подарок читателям!', 'набор для выживания: скотч, надежда, мат'],
+      ['подарок читателям!', 'диплом «Турист года» задним числом'],
+      ['подарок читателям!', 'путеводитель по болотам Карелии'],
+      ['подарок читателям!', 'футболка «Я выжил в ШАТУНе»'],
+      ['подарок читателям!', 'путёвка в палатку к инструктору-садисту'],
+      ['подарок читателям!', 'сборник «Лучшие маты для подъёма в 5 утра»'],
+      ['подарок читателям!', 'сертификат на личное знакомство с медведем'],
+      ['подарок читателям!', 'мастер-класс «Как не утонуть в котелке»'],
+      ['подарок читателям!', 'консультация психолога после ночи в одной палатке'],
+      ['подарок читателям!', 'пробный поход с инструктором-алкоголиком'],
+      ['подарок читателям!', 'видеокурс «Как пережить ночь в спальнике с напарником»'],
+      ['подарок читателям!', 'членский билет ШАТУНа без очереди и без очереди'],
+      ['ой, какая нехорошая ситуация!', 'правильно реагируем на камнепад'],
+      ['утопленный котелок', 'и всплывший инструктор'],
+      ['медведь забрал сгущёнку', 'оставил надежду'],
+      ['палатка улетела', 'вместе с дежурным'],
+      ['заблудились и вышли к медведю', 'привет, сосед'],
+      ['пожар в палатке', 'все сгорели, но живы'],
+      ['застряли в болоте', 'на три дня без еды'],
+      ['потеряли новичка', 'на переправе'],
+      ['перевернулись на пороге', 'всё уплыло'],
+      ['отравились тушёнкой', 'все, кроме одного'],
+      ['носки промокли', 'вместе с паспортами'],
+      ['новичок нашёлся', 'но не тот']
+    ]},
+
+    /* ===== Похабщина ===== */
+    { id: 'profanity', name: 'Туристическая похабщина', types: ['all'], blocks: [
+      ['мужики, пиздец', 'заебись идём, хули'],
+      ['нахуя мы здесь?', 'потому что дома скучно'],
+      ['блядская погода', 'зато не жарко, сука'],
+      ['хуй знает куда', 'но идём уверенно'],
+      ['заебался в край', 'зато фото красивые, пиздец'],
+      ['похуй на всё', 'кроме тушёнки'],
+      ['сука, где сало?', 'спиздили, гады'],
+      ['пиздой накрылся маршрут', 'зато анекдотов наслушался'],
+      ['ебучие комары', 'зажрали, суки'],
+      ['наебали с погодой', 'прогноз — хуйня'],
+      ['хуяк и в пропасть', 'аккуратно, блядь'],
+      ['блядский дождь', 'льёт как из ведра'],
+      ['пиздец на переправе', 'заебись переправились'],
+      ['наебался с рюкзаком', 'сука, тяжело'],
+      ['пиздато сидим', 'заебись устроились'],
+      ['пиздато выглядишь', 'это я после трёх дней в палатке'],
+      ['хуёвая станция', 'но жить будем'],
+      ['пиздец как холодно', 'зато комаров нет'],
+      ['ебать, красиво', 'и хуй с ним, что устал'],
+      ['блядь, опять дождь', 'пиздец, промок нахуй'],
+      ['нахуй такой поход?', 'зато весело было'],
+      ['ебучий ветер', 'палатку нахуй унёс'],
+      ['мужики, я обосрался', 'ну то есть промок'],
+      ['бля, как красиво', 'аж пиздой чувствую'],
+      ['всё нахуй', 'заебись отдохнули'],
+      ['ебать-колотить', 'как же заебал этот подъём'],
+      ['заебался, блядь', 'но идём дальше, хули'],
+      ['сука, красота', 'пиздец какая красота'],
+      ['ебучий подъём', 'зато спуск — пиздато'],
+      ['блядский спуск', 'колени нахуй отвалились'],
+      ['похуй, прорвёмся', 'хули нам, туристам'],
+      ['ебучий медведь', 'сгущёнку нахуй съел'],
+      ['пиздец, насрал', 'ну то есть медведь насрал'],
+      ['охуеть, красиво', 'и хуй с ним, что холодно']
+    ]},
+
+    /* ===== Лыжи ===== */
+    { id: 'ski', name: 'Лыжи и сноуборд', types: ['ski'], blocks: [
+      ['лыжи не едут', 'а ты уже на вершине'],
+      ['на лыжах по асфальту', 'зима близко'],
+      ['сноуборд без креплений', 'экстрим по-нашему'],
+      ['лыжные ботинки больше тебя', 'зато тёплые'],
+      ['лыжня через кусты', 'это не кусты, это тропа'],
+      ['в гору на лыжах', 'спорт для мазохистов'],
+      ['весь день на морозе', 'зато фото красивые'],
+      ['палки для лыж', 'как костыли для души'],
+      ['крепак сломался', 'едем на подвязках'],
+      ['мороз -30, а нам похуй', 'лыжи едут, душа поёт'],
+      ['сноубордист в лыжной группе', 'враг народа'],
+      ['лыжник-классик', 'консерватор до мозга костей'],
+      ['коньковый ход', 'или падение'],
+      ['мазь для лыж', 'намазал не той'],
+      ['лыжи в чехле', 'тяжёлые, но свои'],
+      ['бугельный подъёмник', 'пытка для новичка'],
+      ['крепления не защёлкнулись', 'старт отменяется'],
+      ['снег налип на лыжи', 'стоим, как дураки'],
+      ['спуск на скорости', 'тормоза придумали трусы'],
+      ['упал в сугроб', 'снег тёплый, хорошо'],
+      ['лыжный поход на 3 дня', 'палатка, мороз, романтика'],
+      ['сноуборд в руках', 'как чемодан без ручки'],
+      ['лыжи у костра', 'сушим, плачем'],
+      ['сноубордист на подъёмнике', 'все смотрят с укором'],
+      ['горные лыжи в горах', 'как ни странно, работают'],
+      ['трасса - ледяная', 'страшно, но весело'],
+      ['фрирайд', 'это когда всё похуй'],
+      ['целина по колено', 'ебать, как тяжело'],
+      ['лыжник без шапки', 'герой посмертно'],
+      ['сноуборд с горы', 'адреналин в штаны']
+    ]},
+
+    /* ===== Вело ===== */
+    { id: 'bike', name: 'Велотуризм', types: ['bike'], blocks: [
+      ['прокол колеса', 'за 50 км до дома'],
+      ['велотуризм', 'страдания на колёсах'],
+      ['велосипед по грязи', 'это вам не асфальт'],
+      ['заехал в гору', 'сдох на середине'],
+      ['велоштаны', 'штаны как велосипед'],
+      ['спуск на скорости', 'тормоза придумали трусы'],
+      ['сел на велосипед', 'считай, что уже в походе'],
+      ['велосипедное седло', 'пытка для задницы'],
+      ['пробил покрышку', 'заклеил, поехал'],
+      ['велопоход', 'медленно, но верно'],
+      ['велоботинки', 'не для ходьбы'],
+      ['шлем спас', 'и это не шутка'],
+      ['велосипед в рюкзаке', 'это уже не поход'],
+      ['кольцо в колене', 'как же без него'],
+      ['велоцепь порвалась', 'толкаем велосипед'],
+      ['велонасос сломался', 'качаем ртом'],
+      ['велобагажник', 'всё, что было'],
+      ['велосипед на автобусе', 'по правилам'],
+      ['погода в лицо', 'ветер в харю'],
+      ['встречный ветер', 'сопротивление среды'],
+      ['велосипедная цепь', 'слетела в самый момент'],
+      ['велосипед и лес', 'романтика'],
+      ['велосипед и болото', 'сам виноват'],
+      ['велоочки', 'жуки в глаза не попадают'],
+      ['велофонарик', 'свет в конце туннеля'],
+      ['велофляга', 'тёплая вода'],
+      ['велошорты', 'памперс внутри'],
+      ['велосипед сломался', 'толкаем на себе'],
+      ['велоаптечка', 'пластырь и надежда'],
+      ['веломешок', 'всё влезло, но еле-еле']
+    ]},
+
+    /* ===== Спелео ===== */
+    { id: 'caving', name: 'Спелеология', types: ['caving'], blocks: [
+      ['спелеология', 'спуск в бездну'],
+      ['в пещере темно и страшно', 'но это не повод не лезть'],
+      ['спелеолог без фонарика', 'это просто человек в пещере'],
+      ['пещерная теснота', 'это не теснота, это уют'],
+      ['пещерная вода', 'ледяная, но своя'],
+      ['обвязка в пещере', 'как в тюрьме, но веселее'],
+      ['летучая мышь в спальнике', 'это сосед'],
+      ['обвалы в пещере', 'надеемся, что не на нас'],
+      ['пещерная глина', 'везде, включая душу'],
+      ['верёвка в колодец', 'спуск в неизвестность'],
+      ['спуск на верёвке', 'главное — не сорваться'],
+      ['подъём из пещеры', 'тяжелее спуска'],
+      ['пещерный воздух', 'свежий, но с примесью'],
+      ['пещерный фонарик', 'главный друг спелеолога'],
+      ['пещерные карты', 'схема ада'],
+      ['пещерный лагерь', 'палатка в подземелье'],
+      ['пещерный дождь', 'капает сверху'],
+      ['пещерное озеро', 'холодное и красивое'],
+      ['пещерный ход', 'узкий, но ведёт куда-то'],
+      ['спелеолог в глине', 'это не грязь, это стиль'],
+      ['спелеолог с верёвкой', 'как паук'],
+      ['спелеолог на дне', 'привет, мир сверху'],
+      ['пещерная страховка', 'на веру и на скобу'],
+      ['спелео-снаряжение', 'карабины, верёвки, каска'],
+      ['каска спелеолога', 'всегда в глине'],
+      ['спелеолог и шкуродёр', 'название говорит само за себя'],
+      ['пещерное эхо', 'кричишь — оно отвечает'],
+      ['спелеолог ночью', 'какая разница, в пещере'],
+      ['пещерный обвал', 'был, но не с нами'],
+      ['пещерный угар', 'главное — не задохнуться']
+    ]},
+
+    /* ===== Скайраннинг ===== */
+    { id: 'skyrunning', name: 'Скайраннинг', types: ['skyrunning'], blocks: [
+      ['скайраннинг', 'бег по горам с пиздецом внутри'],
+      ['скайраннер утром', 'бежит, потому что бежит'],
+      ['бегом по горам', 'спорт для психов'],
+      ['соревнования по скайраннингу', 'кто первый сдох'],
+      ['скайраннер на подъёме', 'уже не бежит, уже ползёт'],
+      ['скайраннер на спуске', 'уже не ползёт, уже летит'],
+      ['трек скайраннера', 'вверх, вверх и снова вверх'],
+      ['скайраннер и рюкзак', 'минимализм во всём'],
+      ['скайраннер в шортах', 'и в снегу'],
+      ['скайраннер на вершине', 'фото для инсты'],
+      ['скайраннинг для новичков', '2 км и всё'],
+      ['скайраннер-профи', 'бежит по вертикали'],
+      ['скайраннер-любитель', 'бежит, когда не лень'],
+      ['скайраннер с палками', 'как лыжник без лыж'],
+      ['скайраннер в кроссовках', 'горы не ждут'],
+      ['скайраннер на склоне', '45 градусов'],
+      ['скайраннинг-марафон', 'кто доживёт'],
+      ['скайраннер и головокружение', 'высота даёт о себе знать'],
+      ['скайраннер в тумане', 'на ощупь'],
+      ['скайраннер на рассвете', 'бег, пока все спят'],
+      ['скайраннер и дождь', 'скользко, но весело'],
+      ['скайраннер и ветер', 'летим вместе'],
+      ['скайраннер и снег', 'это уже не бег'],
+      ['скайраннер и камни', 'каждый шаг — риск'],
+      ['скайраннер и солнце', 'обгорел, но бежит'],
+      ['скайраннер и ночь', 'фонарик на лбу'],
+      ['скайраннер на вершине', 'привет, небо'],
+      ['скайраннер и еда', 'гель — это всё'],
+      ['скайраннер и вода', 'пьём на ходу'],
+      ['скайраннер и финиш', 'счастье и боль']
+    ]},
+
+    /* ===== Диалоги ===== */
+    { id: 'dialog', name: 'Диалоги', types: ['all'], blocks: [
+      ['— где соль?', '— ты забыл', '*пиздец'],
+      ['— сколько идти?', '— час', 'идём третий день'],
+      ['— ты взял палатку?', '— а ты?', '— я думал, ты взял'],
+      ['— где компас?', '— в рюкзаке', '— в каком?'],
+      ['— ты поел?', '— нет', '— а я поел'],
+      ['— холодно?', '— да', '— а мне похуй'],
+      ['— куда идём?', '— туда', '— а там что?', '— там тоже горы'],
+      ['— что на ужин?', '— тушёнка', '— а вчера?', '— тоже тушёнка'],
+      ['— где спички?', '— утонули', '— а зажигалка?', '— тоже утонула'],
+      ['— ты инструктор?', '— да', '— а почему молчишь?', '— я думаю'],
+      ['— дождь будет?', '— нет', '*начинается ливень'],
+      ['— я устал', '— все устали', '— но я больше'],
+      ['— это далеко?', '— не очень', 'три дня пути'],
+      ['— где вода?', '— там', '— там уже нет'],
+      ['— ты видел медведя?', '— нет', '— а он тебя?', '— да'],
+      ['— поход лёгкий?', '— да', '*первый перевал 3000'],
+      ['— что это?', '— комар', '— почему такой большой?', '— это не комар'],
+      ['— где дежурный?', '— спит', '— а ужин?', '— тоже спит'],
+      ['— кто упал?', '— Витя', '— он живой?', '— почти'],
+      ['— ты меня страхуешь?', '— да', '— а почему верёвка висит?'],
+      ['— это съедобно?', '— не знаю', '— попробуй ты', '— нет, ты'],
+      ['— где палатка?', '— улетела', '— а ты?', '— тоже почти'],
+      ['— сколько градусов?', '— минус 20', '— а по ощущениям?', '— минус 50'],
+      ['— ты не замёрз?', '— замёрз', '— а почему не сказал?', '— зуб на зуб не попадает'],
+      ['— ты меня слышишь?', '— нет', '— а сейчас?', '— тоже нет']
+    ]},
+
+    /* ===== Битые сленгизмы ===== */
+    { id: 'slang', name: 'Битые сленгизмы', types: ['all'], blocks: [
+      ['КМС по пиздецу', 'разряд получен в первом походе'],
+      ['первый разряд по поеданию сала', 'выдан за заслуги перед тушёнкой'],
+      ['мастер спорта по залипанию', 'дисциплина новая, но перспективная'],
+      ['заслуженный мастер похуизма', 'звание почётное, работа не очень'],
+      ['кандидат в мастера по болотам', 'за заслуги перед грязью'],
+      ['разрядник по залипанию', 'норматив — 3 часа втыкания'],
+      ['КМС по переправе', 'вброд и с матом'],
+      ['первый разряд по утреннему подъёму', 'кто встал — тот и молодец'],
+      ['мастер спорта по рюкзаку', 'вес — 40 кг, стиль — любой'],
+      ['заслуженный тренер по носкам', 'сухость — залог успеха'],
+      ['чемпион по поиску сала', 'навык — нюх и наглость'],
+      ['мастер по котелкам', 'каша — это искусство'],
+      ['разряд по молчанию', 'говорить только по делу'],
+      ['КМС по туману', 'видимость — ноль, оптимизм — минус'],
+      ['мастер спорта по болотам', 'топь — твой дом'],
+      ['первый разряд по страху', 'высота — наше всё'],
+      ['чемпион по охуеванию', 'от красоты и усталости'],
+      ['заслуженный мастер по пиздежу', 'язык без костей'],
+      ['КМС по чаю', 'крепкий, как жизнь'],
+      ['мастер по сидению у костра', 'часы не считаются'],
+      ['разрядник по втыканию', 'в костёр или в небо'],
+      ['первый разряд по жратве', 'всё съедобно, если голоден'],
+      ['заслуженный едок', 'за подвиги за столом'],
+      ['мастер спорта по сборам', 'за 15 минут и всё'],
+      ['КМС по забыванию', 'главное — не забыть'],
+      ['первый разряд по потерям', 'потерял — молодец'],
+      ['чемпион по поту', 'запах — на весь лес'],
+      ['мастер по сырости', 'мокрый — значит живой'],
+      ['разряд по мокроте', 'носки — насквозь'],
+      ['заслуженный мастер по грязи', 'слой на ботинках — 5 см']
+    ]},
+
+    /* ===== Регионы ===== */
+    { id: 'regions', name: 'Регионы', types: ['all'], blocks: [
+      ['Кавказ — это горы', 'и мы туда идём, потому что дома скучно'],
+      ['в горах Кавказа всё пиздато', 'кроме погоды'],
+      ['Алтай', 'медведь тебя найдёт, даже если спрячешься'],
+      ['Алтай — это красиво', 'и опасно одновременно'],
+      ['Хибины', 'холодно, но не жалеешь'],
+      ['в Хибинах всё пиздато', 'кроме комаров'],
+      ['Карелия', 'болота, комары, романтика'],
+      ['в Карелии дождь', 'по расписанию, каждый день'],
+      ['Крым', 'море, горы, пробки'],
+      ['в Крыму всё есть', 'кроме нормальной погоды'],
+      ['Урал', 'невысоко, но тяжело'],
+      ['на Урале всё пиздато', 'если не идти по болотам'],
+      ['Байкал', 'вода холодная, но своя'],
+      ['на Байкале всё хорошо', 'комары не согласны'],
+      ['Кавказ: Эльбрус', 'ты попал'],
+      ['в Приэльбрусье всё есть', 'кроме денег'],
+      ['на Кавказе гостеприимство', 'тебя накормят до смерти'],
+      ['в Крыму можно всё', 'но не всем'],
+      ['в Хибинах зима', 'даже летом'],
+      ['в Карелии лес', 'и комары'],
+      ['на Урале горы', 'небольшие, но с характером'],
+      ['на Алтае природа', 'красивая и опасная'],
+      ['на Байкале вода', 'и ветер'],
+      ['Кавказ, Алтай, Хибины', 'все куда-то идут'],
+      ['в Крыму солнце', 'и жара'],
+      ['в Карелии ягоды', 'и комары'],
+      ['на Урале реки', 'и пороги'],
+      ['на Байкале нерпа', 'и холод'],
+      ['на Алтае медведи', 'и туристы'],
+      ['на Кавказе шашлык', 'и опасность']
+    ]},
+
+    /* ===== Коммерция ===== */
+    { id: 'commerce', name: 'Коммерческий альпинизм', types: ['all'], blocks: [
+      ['чаевые гиду', 'от 30% до всего рюкзака'],
+      ['всё включено', 'но не для вас'],
+      ['заплатил за восхождение', 'получил пиздец и фото'],
+      ['гид-профессионал', 'за ваши деньги'],
+      ['коммерческая группа', 'все по расписанию'],
+      ['экспедиция за миллион', 'и вонючие носки'],
+      ['спонсор обещал', 'но не пришёл'],
+      ['всё по плану', 'плана нет'],
+      ['доплата за вес', 'за каждый килограмм'],
+      ['страховка на вертолёт', 'если что'],
+      ['тренировки перед походом', 'оплачиваются отдельно'],
+      ['коммерческий гид', 'считает чаевые'],
+      ['бизнес-класс в горах', 'палатка с подогревом'],
+      ['VIP-группа', 'все с гидом'],
+      ['всё включено в тур', 'включая слёзы'],
+      ['питание в туре', 'по расписанию'],
+      ['проживание', 'в палатке 5 звёзд'],
+      ['трансфер', 'на ослах'],
+      ['снаряжение в аренду', 'проверено временем'],
+      ['гид с опытом', 'и без терпения'],
+      ['коммерческий поход', 'красивый, но дорогой'],
+      ['за ваши деньги', 'любой каприз'],
+      ['чай в походе', 'включён в стоимость'],
+      ['фото в туре', 'за отдельную плату'],
+      ['видеосъёмка', 'на дрон и деньги'],
+      ['спонсор дал', 'три карабина и флаг'],
+      ['донат на палатку', 'и на тушёнку'],
+      ['экспедиция за 500к', 'и вонючие носки'],
+      ['а спонсор кто?', 'никто не знает'],
+      ['бюджет кончился', 'и энтузиазм тоже']
+    ]},
+
+    /* ===== НОВОЕ: Утро и сон ===== */
+    { id: 'morning', name: 'Утро и сон', types: ['all'], blocks: [
+      ['подъём в 5 утра', 'только для сильных духом'],
+      ['дежурный разбудил', 'значит, каша почти готова'],
+      ['кто первый встал', 'тот и дежурный'],
+      ['встал не тот, кто должен', 'встал тот, кто не спал'],
+      ['спальник не греет', 'зато сосед тёплый'],
+      ['кто храпит громче?', 'инструктор или медведь?'],
+      ['утро добрым не бывает', 'бывает только ранним'],
+      ['будильник на 5', 'подъём на 7'],
+      ['первый сбор', 'последний шанс доспать'],
+      ['утренний туалет', 'за кустом, за двумя кустами'],
+      ['рассвет в горах', 'красиво, но рано'],
+      ['кто не встал', 'тот завтрак проспал'],
+      ['каша на завтрак', 'и на обед тоже'],
+      ['чай с утра', 'заряд бодрости на 5 минут'],
+      ['пятиминутка', 'растянулась на час'],
+      ['сборы утром', 'как заново собираться'],
+      ['палатка с утра', 'как будто не спал'],
+      ['утренний холод', 'зубы стучат'],
+      ['проверка снаряжения', 'всё на месте? нет'],
+      ['выход из лагеря', 'в 10 вместо 7'],
+      ['кто ушёл первым', 'тот молодец'],
+      ['кто ушёл последним', 'тот замыкающий'],
+      ['подъём по тревоге', 'медведь пришёл'],
+      ['утро в тумане', 'видимость ноль, настроение тоже'],
+      ['кто-то уже варит кофе', 'проснулся самым первым'],
+      ['кто-то уже жрёт', 'проснулся самым наглым'],
+      ['дневка', 'сон до обеда'],
+      ['после дневки', 'все как заново родились'],
+      ['отбой', 'все спят, кроме комаров'],
+      ['ночёвка в палатке', 'храп, скрип, комары']
+    ]},
+
+    /* ===== НОВОЕ: Гигиена и быт ===== */
+    { id: 'hygiene', name: 'Гигиена и быт', types: ['all'], blocks: [
+      ['зубная щётка', 'использована по назначению?'],
+      ['мыло упало в грязь', 'теперь оно тоже турист'],
+      ['носки стоят сами', 'это признак бывалого'],
+      ['туалет в лесу', 'природа зовёт'],
+      ['бумага в рюкзаке', 'святыня туриста'],
+      ['кто не помылся', 'тот свой'],
+      ['баня в походе', 'мечта идиота'],
+      ['бритьё в походе', 'зачем?'],
+      ['душ после похода', 'главная достопримечательность'],
+      ['стирка носков', 'с риском для жизни'],
+      ['порошок для стирки', 'заменит мыло'],
+      ['зубная паста', 'универсальное средство'],
+      ['крем от комаров', 'репеллент по-нашему'],
+      ['солнцезащитный крем', 'для тех, кто не обгорел'],
+      ['пластырь на мозоль', 'единственное спасение'],
+      ['пот в глаза', 'зато бесплатно'],
+      ['банные процедуры', 'в реке'],
+      ['комары в туалете', 'спецназ'],
+      ['кто-то смыл мыло', 'в реку'],
+      ['кто-то утопил мыло', 'в реке'],
+      ['зубная щётка сломалась', 'чистим пальцем'],
+      ['расчёска в рюкзаке', 'для красоты'],
+      ['зеркало в походе', 'роскошь'],
+      ['кто-то побрился', 'предатель'],
+      ['мусор в рюкзаке', 'до конца похода'],
+      ['мусор сожгли', 'не всё'],
+      ['кто-то выбросил банку', 'свинья'],
+      ['бумага закончилась', 'используем листья'],
+      ['листья оказались не те', 'зуд и слёзы'],
+      ['баня на реке', 'вода холодная, душа тёплая']
+    ]},
+
+    /* ===== НОВОЕ: Обувь и одежда ===== */
+    { id: 'clothes', name: 'Обувь и одежда', types: ['all'], blocks: [
+      ['ботинки новые', 'мозоли в подарок'],
+      ['кроссовки промокли', 'зато красивые'],
+      ['мембрана дышит', 'но не в твою сторону'],
+      ['термобельё', 'пахнет как уют'],
+      ['носки х/б', 'промокают на раз'],
+      ['носки шерстяные', 'держат тепло и запах'],
+      ['куртка с капюшоном', 'от дождя и от людей'],
+      ['штаны с мембраной', 'промокли так же'],
+      ['футболка одна', 'на все три дня'],
+      ['трусы пятая пара', 'на всякий случай'],
+      ['кеды на босу ногу', 'экстрим'],
+      ['сандалии в горах', 'самоубийство'],
+      ['резиновые сапоги', 'на любой случай'],
+      ['шляпа от солнца', 'обязательно'],
+      ['панама', 'спасает от солнца и стыда'],
+      ['очки от солнца', 'обязательно'],
+      ['бафф на шею', 'модно и практично'],
+      ['перчатки', 'обязательно'],
+      ['шапка забыта', 'герой посмертно'],
+      ['кофта-флиска', 'универсальная одежда'],
+      ['куртка-дождевик', 'промокает одинаково'],
+      ['штаны из хозмага', 'стиль и цена'],
+      ['обувь на размер меньше', 'мозоли и кровь'],
+      ['обувь на размер больше', 'пятки болтаются'],
+      ['две пары обуви', 'одна лишняя'],
+      ['одна пара обуви', 'мало'],
+      ['обувь развалилась', 'ремонт скотчем'],
+      ['ботинки размокли', 'сутки сушим'],
+      ['кроссовки новые', 'на один поход'],
+      ['резиновые сапоги на выход', 'стиль'],
+      ['носки кто-то спиздил', 'список подозреваемых']
+    ]}
+  ];
+}
+
+/* ============ Init ============ */
+function init() {
+  initCategories();
+  forEachCategoryBlock(cacheBlock);
+  for (var i = 0; i < CATEGORIES.length; i++) state.activeCategories[CATEGORIES[i].id] = true;
+
+  var saved = loadState();
+  if (saved) {
+    try {
+      if (saved.formatMode) state.formatMode = saved.formatMode;
+      if (saved.mastheadText) state.mastheadText = saved.mastheadText;
+      if (saved.activityMode) state.activityMode = saved.activityMode;
+      if (typeof saved.fontScale === 'number') state.fontScale = saved.fontScale;
+      if (saved.options) {
+        for (var k in saved.options) {
+          if (saved.options.hasOwnProperty(k) && k in state.options) state.options[k] = saved.options[k];
+        }
+      }
+      if (saved.activeCategories) {
+        for (var k2 in state.activeCategories) {
+          state.activeCategories[k2] = !!saved.activeCategories[k2];
+        }
+      }
+      if (saved.customBlocks) {
+        for (var ci = 0; ci < saved.customBlocks.length; ci++) {
+          var cb = saved.customBlocks[ci];
+          var blk = Array.isArray(cb.block) ? cb.block.slice() : cb.block;
+          cacheBlock(blk);
+          state.customBlocks.push({ key: cb.key, block: blk });
+        }
+      }
+      if (saved.favorites) state.favorites = saved.favorites;
+      if (typeof saved.currentIndex === 'number') state.currentIndex = saved.currentIndex;
+    } catch (e) {}
+  }
+
+  activitySelect.value = state.activityMode;
+  formatSelect.value = state.formatMode;
+  mastheadSelect.value = state.mastheadText;
+  fontScaleSlider.value = Math.round(state.fontScale * 100);
+  fontScaleValue.textContent = Math.round(state.fontScale * 100) + '%';
+
+  renderRubricsUI();
+  renderEffectsUI();
+  renderFavoritesUI();
+  updateCropBar();
+
+  rebuildPool();
+  buildMemes();
+
+  if (state.currentIndex >= state.memes.length) state.currentIndex = 0;
+  drawMeme(state.currentIndex);
+}
+
+init();
+</script>
+</body>
+</html>
